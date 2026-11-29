@@ -1,12 +1,13 @@
-# Getting Started
-
-Connect to Bifrost in the in-app browser, request accounts, and send a simple request.
+---
+title: Getting started
+description: Connect to Bifrost in the in-app browser, request accounts, and send a simple request.
+---
 
 ## Detect Bifrost
 
 Prefer EIP-6963. Fall back to `window.ethereum.isBifrost` if needed.
 
-```javascript title="detect.js"
+```javascript
 function getBifrostProvider() {
   return new Promise((resolve) => {
     const onAnnounce = (event) => {
@@ -35,7 +36,7 @@ function getBifrostProvider() {
 
 ## Request accounts
 
-```javascript title="connect.js"
+```javascript
 const ethereum = await getBifrostProvider();
 if (!ethereum) throw new Error("Open this page in Bifrost Wallet");
 
@@ -49,7 +50,7 @@ The user sees a permission prompt. Bifrost approves **one account** per origin.
 
 Prefer **EIP-712** (`eth_signTypedData_v4`) over `personal_sign`. Typed data is clearer for users and safer for structured application messages.
 
-```javascript title="sign-typed-data.js"
+```javascript
 const from = accounts[0];
 const chainId = Number(await ethereum.request({ method: "eth_chainId" }));
 
@@ -84,7 +85,7 @@ const signature = await ethereum.request({
 
 ## Send a transaction
 
-```javascript title="send-transaction.js"
+```javascript
 const txHash = await ethereum.request({
   method: "eth_sendTransaction",
   params: [
@@ -100,7 +101,7 @@ const txHash = await ethereum.request({
 
 ## Switch chain
 
-```javascript title="switch-chain.js"
+```javascript
 await ethereum.request({
   method: "wallet_switchEthereumChain",
   params: [{ chainId: "0xe" }], // Flare
@@ -111,7 +112,7 @@ await ethereum.request({
 
 ## Listen for changes
 
-```javascript title="events.js"
+```javascript
 ethereum.on("accountsChanged", (accounts) => {
   // [] if the user revoked access
 });
@@ -121,4 +122,4 @@ ethereum.on("chainChanged", (chainIdHex) => {
 });
 ```
 
-See [Events](events.md) and [Methods](methods.md) for the full surface.
+See [Events](/integrate/web3-injection/events/) and [Methods](/integrate/web3-injection/methods/) for the full surface.

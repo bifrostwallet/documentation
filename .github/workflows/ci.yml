@@ -42,5 +42,9 @@ jobs:
       - name: Lint with Biome
         run: ./yarn lint
 
-      - name: Build site
-        run: ./yarn build
+      - name: Typecheck
+        run: ./yarn typecheck
+
+      # Builds the site, then checks it: links, every published address, no scripts.
+      - name: Build and test site
+        run: ./yarn test

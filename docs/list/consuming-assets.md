@@ -1,4 +1,7 @@
-# Consuming Assets
+---
+title: Consuming assets
+description: Use Bifrost Wallet's curated catalog in your own app with @bifrostwallet/assets.
+---
 
 [`@bifrostwallet/assets`](https://www.npmjs.com/package/@bifrostwallet/assets) is the curated catalog of data providers, validators, tokens, contracts, and dapps for Bifrost Wallet. Tokens, contracts, and dapps are curated by the Bifrost team.
 
@@ -6,7 +9,7 @@ The default is an exact version pin, then `const assets = createAssets()`. `base
 
 Source of truth: [`bifrostwallet/assets`](https://github.com/bifrostwallet/assets). Package notes: [README](https://github.com/bifrostwallet/assets/blob/main/README.md).
 
-To list a provider, follow [Data provider](ftso-provider.md).
+To list a provider, follow [Data provider](/list/ftso-provider/).
 
 ## Install
 

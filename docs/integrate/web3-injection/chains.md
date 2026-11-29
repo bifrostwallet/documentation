@@ -1,4 +1,7 @@
-# Supported Chains
+---
+title: Supported chains
+description: The EVM chains your dapp can use in Bifrost Wallet's in-app browser.
+---
 
 Injected dapp browser support applies to EVM chains Bifrost ships with `dApp` support enabled. The user’s wallet must also have that network active (mainnet vs testnet mode).
 
@@ -17,4 +20,4 @@ Injected dapp browser support applies to EVM chains Bifrost ships with `dApp` su
 
 ## Not available via injection
 
-Bitcoin, Litecoin, Dogecoin, and XRP Ledger have no injected provider. Use [WalletConnect](../walletconnect/index.md).
+Bitcoin, Litecoin, Dogecoin, and XRP Ledger have no injected provider. Use [WalletConnect](/integrate/walletconnect/).

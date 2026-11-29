@@ -1,6 +1,7 @@
-# Connect
-
-Pair Bifrost Wallet with your dapp using WalletConnect.
+---
+title: Connect
+description: Pair Bifrost Wallet with your dapp using WalletConnect.
+---
 
 ## Recommended: AppKit
 
@@ -44,7 +45,7 @@ Bifrost rejects a session proposal or a One-Click Auth request whose `metadata.u
 
 Approved accounts are always on the session as [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md) strings: `namespace:reference:address`.
 
-```javascript title="read-accounts.js"
+```javascript
 function addressFromCaip10(caip10) {
   const parts = caip10.split(":");
   return parts[parts.length - 1];
@@ -73,7 +74,7 @@ const btcAddress = btc && addressFromCaip10(btc);
 | `xrpl` | Session accounts only (no get-accounts RPC) |
 | `bip122` | Session accounts **plus** `bip122_addressesChanged` / `getAccountAddresses` |
 
-See the [EVM](evm-blockchains.md), [UTXO](utxo-blockchains.md), and [XRPL](xrp-ledger.md) pages for full request examples.
+See the [EVM](/integrate/walletconnect/evm-blockchains/), [UTXO](/integrate/walletconnect/utxo-blockchains/), and [XRPL](/integrate/walletconnect/xrp-ledger/) pages for full request examples.
 
 ## One-Click Auth (SIWE)
 
@@ -95,7 +96,7 @@ You can combine namespaces in one session when the wallet approves.
 
 Lower-level alternative when you are not using AppKit:
 
-```javascript title="pair.js"
+```javascript
 import { SignClient } from "@walletconnect/sign-client";
 
 const client = await SignClient.init({
@@ -131,7 +132,7 @@ const address = session.namespaces.eip155.accounts[0].split(":")[2];
 
 Multi-namespace proposal (EVM + XRPL):
 
-```javascript title="pair-multi.js"
+```javascript
 const { uri, approval } = await client.connect({
   requiredNamespaces: {
     eip155: {
@@ -152,9 +153,8 @@ const flareAddress = session.namespaces.eip155.accounts[0].split(":")[2];
 const xrpAddress = session.namespaces.xrpl.accounts[0].split(":")[2];
 ```
 
-:::info
-Prefer listing only methods you call. Bifrost may advertise additional methods in its wallet metadata; document the methods that work on the [EVM](evm-blockchains.md), [UTXO](utxo-blockchains.md), and [XRPL](xrp-ledger.md) pages.
-:::
+> [!NOTE]
+> Prefer listing only methods you call. Bifrost may advertise additional methods in its wallet metadata; document the methods that work on the [EVM](/integrate/walletconnect/evm-blockchains/), [UTXO](/integrate/walletconnect/utxo-blockchains/), and [XRPL](/integrate/walletconnect/xrp-ledger/) pages.
 
 ## References
 

@@ -1,4 +1,7 @@
-# XRP Ledger
+---
+title: XRP Ledger
+description: Chains, methods, transaction rules and examples for the xrpl namespace.
+---
 
 WalletConnect namespace: `xrpl`.
 
@@ -13,7 +16,7 @@ WalletConnect namespace: `xrpl`.
 
 There is **no** `xrpl_getAccounts` (or similar) over WalletConnect. After session approval, read CAIP-10 accounts from the session and strip the chain prefix.
 
-```javascript title="xrpl-accounts.js"
+```javascript
 // After: const session = await approval();
 const caip10 = session.namespaces.xrpl?.accounts?.[0];
 // e.g. "xrpl:0:rN7n7otQDd6FczFgLdlqtyMVrn3LNU8Z"
@@ -78,7 +81,7 @@ An unsupported `TransactionType` gets the same error code with the message `Unsu
 
 ## Connect + Payment example
 
-```javascript title="xrpl-connect-and-pay.js"
+```javascript
 import { SignClient } from "@walletconnect/sign-client";
 
 const client = await SignClient.init({
@@ -132,7 +135,7 @@ console.log(result.tx_json.hash);
 
 ### TrustSet example
 
-```javascript title="xrpl-trustset.js"
+```javascript
 const result = await client.request({
   topic: session.topic,
   chainId: "xrpl:0",

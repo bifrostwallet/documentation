@@ -1,4 +1,7 @@
-# UTXO Blockchains
+---
+title: UTXO blockchains
+description: Bitcoin, Litecoin and Dogecoin over WalletConnect: chains, methods and examples.
+---
 
 WalletConnect namespace: `bip122`. Available for Bitcoin, Litecoin, and Dogecoin.
 
@@ -17,7 +20,7 @@ WalletConnect namespace: `bip122`. Available for Bitcoin, Litecoin, and Dogecoin
 
 After approval, session accounts are CAIP-10. Bifrost also emits `bip122_addressesChanged` with a richer address set (UTXOs + unused receive/change). Prefer that event for balance discovery; use the session account as the connected identity.
 
-```javascript title="utxo-accounts.js"
+```javascript
 const BTC = "bip122:000000000019d6689c085ae165831e93";
 
 const caip10 = session.namespaces.bip122?.accounts?.find((a) =>
@@ -88,7 +91,7 @@ Sign a message with ECDSA.
 
 Emitted after session approval (per approved UTXO chain) so the dapp can discover addresses that may hold UTXOs, plus unused receive/change addresses.
 
-```javascript title="utxo-listen-addresses.js"
+```javascript
 client.on("session_event", ({ params }) => {
   if (params.event.name === "bip122_addressesChanged") {
     const addresses = params.event.data; // [{ address, publicKey?, path? }, …]
@@ -120,13 +123,12 @@ Example `session_event` payload:
 }
 ```
 
-:::info
-Bifrost emits one `bip122_addressesChanged` event per approved account and chain ID. The first object in the data array is the connected account’s first external address. The payload also includes addresses with UTXOs and a window of unused receive/change addresses.
-:::
+> [!NOTE]
+> Bifrost emits one `bip122_addressesChanged` event per approved account and chain ID. The first object in the data array is the connected account’s first external address. The payload also includes addresses with UTXOs and a window of unused receive/change addresses.
 
 ## Connect + transfer example
 
-```javascript title="utxo-connect-and-send.js"
+```javascript
 import { SignClient } from "@walletconnect/sign-client";
 
 const BTC = "bip122:000000000019d6689c085ae165831e93";
@@ -186,7 +188,7 @@ const { txid } = await client.request({
 
 ### getAccountAddresses example
 
-```javascript title="utxo-get-addresses.js"
+```javascript
 const addresses = await client.request({
   topic: session.topic,
   chainId: BTC,
@@ -200,7 +202,7 @@ const addresses = await client.request({
 
 ### signMessage example
 
-```javascript title="utxo-sign-message.js"
+```javascript
 const signature = await client.request({
   topic: session.topic,
   chainId: BTC,
