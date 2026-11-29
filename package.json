@@ -17,11 +17,12 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "preinstall": "./scripts/security/require-verified-yarn.sh && ./scripts/security/block-ide-autostart-hooks.sh",
-    "prepare": "./scripts/security/require-verified-yarn.sh && ./scripts/security/block-ide-autostart-hooks.sh && ./scripts/install-git-hooks.sh",
+    "postinstall": "./scripts/install-git-hooks.sh",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "lint:shell": "./scripts/lint-shell.sh",
     "lint:yaml": "./scripts/lint-yaml.sh",
+    "lint:comments": "./scripts/lint-comments.sh",
     "security:check": "./scripts/security/security-checks.sh",
     "security:verify-node": "./scripts/security/verify-node-version.sh",
     "security:verify-yarn-binary": "./scripts/security/verify-yarn-hash.sh",
@@ -30,7 +31,9 @@
     "security:yarn-binary:upgrade": "./scripts/security/yarn-binary.sh upgrade",
     "security:require-verified-yarn": "./scripts/security/require-verified-yarn.sh",
     "security:block-ide-hooks": "./scripts/security/block-ide-autostart-hooks.sh",
-    "security:audit-deps": "./yarn npm audit --recursive"
+    "security:audit-deps": "./yarn npm audit --recursive",
+    "security:verify-attestations": "./scripts/security/verify-attestations.sh",
+    "security:verify-attestations:update": "./scripts/security/verify-attestations.sh update"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -39,11 +42,11 @@
     "@docusaurus/theme-classic": "3.10.2",
     "@mdx-js/react": "3.1.1",
     "prism-react-renderer": "2.4.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15"
+    "@biomejs/biome": "2.6.3"
   },
   "browserslist": [
     ">0.5%",
