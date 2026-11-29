@@ -20,273 +20,632 @@
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/*
+ * The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), as the
+ * XRP Toolkit app and docs.xrptoolkit.com use it: deep indigo ground, cool
+ * pale type, hairline lavender borders, Bifrost blue for actions, mint for
+ * positive states only. Change a colour on the website first, then here.
+ */
 :root {
-  --bifrost-bg: #030214;
-  --bifrost-bg-elevated: #0b0d20;
-  --bifrost-text: #e2e8ff;
-  --bifrost-text-muted: #6a77a4;
-  --bifrost-primary: #4262f3;
-  --bifrost-primary-hover: #4961ea;
-  --bifrost-tint: #3f7cff;
-  --bifrost-border: rgba(160, 173, 225, 0.14);
-  --bifrost-info: #b7c6ff;
-  --bifrost-success: #6dbf6e;
-  --bifrost-warning: #f98a10;
-  --bifrost-danger: #f87171;
+  --bw-ground: #030214;
+  --bw-surface-top: #0e1031;
+  --bw-surface-bottom: #08091f;
+  --bw-glass: rgb(12 13 40 / 72%);
+  --bw-selected: rgb(226 232 255 / 10%);
+  --bw-hover: rgb(226 232 255 / 6%);
+  --bw-line: rgb(183 198 255 / 12%);
+  --bw-line-strong: rgb(183 198 255 / 20%);
 
-  --ifm-color-primary: var(--bifrost-primary);
+  --bw-heading: #f3f5ff;
+  --bw-text: #e2e8ff;
+  --bw-text-muted: rgb(214 221 250 / 72%);
+  --bw-text-soft: rgb(183 198 255 / 50%);
+  /* Small labels: the site's label lavender, raised to pass contrast at 12px. */
+  --bw-label: rgb(183 198 255 / 68%);
+
+  --bw-accent: #4961ea;
+  --bw-link: #b7c6ff;
+  --bw-lavender: #8ea0ff;
+  --bw-good: #2effb2;
+  --bw-warn: #f2b84b;
+  --bw-warn-ground: rgb(242 184 75 / 9%);
+  --bw-warn-line: rgb(242 184 75 / 32%);
+  --bw-warn-text: #f6cf7d;
+  --bw-danger: #ff9db0;
+
+  --bw-surface: linear-gradient(180deg, var(--bw-surface-top) 0%, var(--bw-surface-bottom) 100%);
+  --bw-hairline: inset 0 0 0 1px rgb(183 198 255 / 9%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  --bw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ifm-color-primary: var(--bw-accent);
   --ifm-color-primary-dark: #3554e0;
   --ifm-color-primary-darker: #2f4bd0;
   --ifm-color-primary-darkest: #273dab;
-  --ifm-color-primary-light: #5a76f5;
+  --ifm-color-primary-light: #5a72f5;
   --ifm-color-primary-lighter: #6f87f7;
-  --ifm-color-primary-lightest: #8fa3f9;
+  --ifm-color-primary-lightest: #8ea0ff;
 
-  --ifm-font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
-  --ifm-heading-font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  --ifm-font-color-base: var(--bifrost-text);
-  --ifm-font-color-secondary: var(--bifrost-text-muted);
-  --ifm-background-color: var(--bifrost-bg);
-  --ifm-background-surface-color: var(--bifrost-bg-elevated);
-  --ifm-navbar-background-color: rgba(3, 2, 20, 0.85);
-  --ifm-footer-background-color: #020119;
-  --ifm-footer-color: var(--bifrost-text-muted);
-  --ifm-link-color: var(--bifrost-primary-hover);
-  --ifm-link-hover-color: var(--bifrost-tint);
-  --ifm-code-font-size: 90%;
-  --ifm-global-radius: 8px;
-  --ifm-button-border-radius: 10px;
-  --ifm-heading-color: var(--bifrost-text);
-  --ifm-toc-border-color: var(--bifrost-border);
-  --ifm-hr-background-color: var(--bifrost-border);
-  --ifm-table-border-color: var(--bifrost-border);
-  --ifm-color-emphasis-300: var(--bifrost-border);
-  --ifm-hover-overlay: rgba(66, 98, 243, 0.08);
-  --ifm-menu-color: var(--bifrost-text-muted);
-  --ifm-menu-color-active: var(--bifrost-text);
-  --ifm-menu-color-background-active: transparent;
-  --ifm-menu-color-background-hover: rgba(66, 98, 243, 0.08);
-  --ifm-breadcrumb-color-active: var(--bifrost-text);
-  --docusaurus-highlighted-code-line-bg: rgba(66, 98, 243, 0.18);
+  --ifm-font-family-base: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.6;
+  --ifm-font-color-base: var(--bw-text);
+  --ifm-font-color-secondary: var(--bw-text-muted);
+  --ifm-heading-color: var(--bw-heading);
+  --ifm-background-color: var(--bw-ground);
+  --ifm-background-surface-color: var(--bw-surface-bottom);
+  --ifm-navbar-background-color: rgb(3 2 20 / 72%);
+  --ifm-navbar-height: 68px;
+  --ifm-footer-background-color: var(--bw-ground);
+  --ifm-footer-color: var(--bw-text-muted);
+  --ifm-footer-link-color: rgb(214 221 250 / 66%);
+  --ifm-footer-title-color: var(--bw-heading);
+  --ifm-link-color: var(--bw-link);
+  --ifm-link-hover-color: var(--bw-heading);
+  --ifm-code-font-size: 86%;
+  --ifm-code-background: rgb(183 198 255 / 8%);
+  --ifm-code-border-radius: 6px;
+  --ifm-global-radius: 12px;
+  --ifm-button-border-radius: 999px;
+  --ifm-toc-border-color: var(--bw-line);
+  --ifm-hr-background-color: var(--bw-line);
+  --ifm-table-border-color: transparent;
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: transparent;
+  --ifm-color-emphasis-300: var(--bw-line);
+  --ifm-hover-overlay: var(--bw-hover);
+  --ifm-menu-color: var(--bw-text-muted);
+  --ifm-menu-color-active: var(--bw-heading);
+  --ifm-menu-color-background-active: var(--bw-selected);
+  --ifm-menu-color-background-hover: var(--bw-hover);
+  --ifm-breadcrumb-color-active: var(--bw-heading);
+  --ifm-breadcrumb-item-background-active: var(--bw-selected);
+  --docusaurus-highlighted-code-line-bg: rgb(73 97 234 / 18%);
 }
 
-html[data-theme='dark'] {
-  --ifm-background-color: var(--bifrost-bg);
-  --ifm-background-surface-color: var(--bifrost-bg-elevated);
-  --ifm-navbar-background-color: rgba(3, 2, 20, 0.85);
-  --ifm-color-content: var(--bifrost-text);
-  --ifm-color-content-secondary: var(--bifrost-text-muted);
+html[data-theme="dark"] {
+  --ifm-background-color: var(--bw-ground);
+  --ifm-background-surface-color: var(--bw-surface-bottom);
+  --ifm-navbar-background-color: rgb(3 2 20 / 72%);
+  --ifm-color-content: var(--bw-text);
+  --ifm-color-content-secondary: var(--bw-text-muted);
+  --ifm-table-border-color: transparent;
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: transparent;
+  --ifm-table-background: transparent;
 }
 
 html {
-  background: var(--bifrost-bg);
+  background: var(--bw-ground);
 }
 
 body {
-  letter-spacing: -0.2px;
-  font-weight: 500;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #b7c6ff;
+  color: #0b0c2a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bw-lavender);
+  outline-offset: 2px;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  letter-spacing: -0.35px;
+h4 {
   font-weight: 600;
+  text-wrap: balance;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The blue and violet light at the top of every Bifrost Wallet page. */
+.main-wrapper {
+  position: relative;
+  isolation: isolate;
+  background: var(--bw-ground);
+}
+
+.main-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 900px;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(73 97 234 / 20%) 0%, rgb(73 97 234 / 0%) 70%),
+    radial-gradient(40% 30% at 80% 20%, rgb(193 164 255 / 8%) 0%, rgb(193 164 255 / 0%) 70%);
+  pointer-events: none;
+}
+
+/* Header: glass, with a hairline under it. */
 .navbar {
-  border-bottom: 1px solid var(--bifrost-border);
+  border-bottom: 1px solid var(--bw-line);
   box-shadow: none;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(28px) saturate(1.6);
 }
 
 .navbar__logo {
-  height: 28px;
+  height: 26px;
+}
+
+/* The title is a small "Docs" tag beside the logo. */
+.navbar__title {
+  margin-left: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bw-glass);
+  box-shadow:
+    inset 0 0 0 1px rgb(183 198 255 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  color: var(--bw-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .navbar__link {
-  color: var(--bifrost-text-muted);
-  font-weight: 500;
+  color: rgb(214 221 250 / 66%);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 300ms var(--bw-ease);
 }
 
 .navbar__link:hover,
 .navbar__link--active {
-  color: var(--bifrost-text);
+  color: var(--bw-heading);
 }
 
-.main-wrapper {
-  background: var(--bifrost-bg);
+.navbar__item svg[class*="iconExternalLink"],
+.footer__link-item svg[class*="iconExternalLink"] {
+  display: none;
 }
 
+/* The "aurora glass" call to action from the Bifrost Wallet site. */
+.navbar__link.navbar-aurora {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(rgb(10 11 32 / 78%), rgb(10 11 32 / 78%)) padding-box,
+    linear-gradient(120deg, rgb(183 198 255 / 70%), rgb(193 164 255 / 25%), rgb(126 247 203 / 55%))
+    border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 18px 40px -20px rgb(73 97 234 / 85%);
+  color: #fff;
+  white-space: nowrap;
+  transition:
+    transform 500ms var(--bw-ease),
+    box-shadow 500ms var(--bw-ease);
+}
+
+.navbar__link.navbar-aurora:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 24px 48px -18px rgb(110 130 255 / 95%);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.navbar-sidebar {
+  background: var(--bw-ground);
+}
+
+/* Sidebar: no rule beside it; groups read as captions, as in the XRP Toolkit More menu. */
 .theme-doc-sidebar-container {
-  border-right: 1px solid var(--bifrost-border) !important;
-  background: var(--bifrost-bg);
+  border-right: 0 !important;
+  background: transparent;
+}
+
+.theme-doc-sidebar-menu {
+  padding-top: 24px;
+}
+
+.menu {
+  padding: 8px 12px 32px !important;
+}
+
+.menu__link {
+  min-height: 36px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition:
+    color 300ms var(--bw-ease),
+    background-color 300ms var(--bw-ease);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--bw-selected);
+  box-shadow: inset 0 0 0 1px rgb(183 198 255 / 10%);
+  color: var(--bw-heading);
 }
 
 .menu__list-item-collapsible:hover {
   background: transparent;
 }
 
-.menu__link {
-  border-radius: 6px;
-  font-size: 0.925rem;
-  font-weight: 500;
-  line-height: 1.35;
+/* Top-level categories (Integrate, List) are captions: small, upper case, ruled off. */
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible {
+  margin: 20px 0 6px;
+  border-bottom: 1px solid var(--bw-line);
+  border-radius: 0;
 }
 
-.menu__link--active:not(.menu__link--sublist) {
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  color: var(--bw-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover {
   background: transparent;
-  color: var(--bifrost-text);
-  box-shadow: inset 2px 0 0 var(--bifrost-primary);
-  border-radius: 0 6px 6px 0;
+  color: var(--bw-heading);
+}
+
+.menu__caret::before,
+.menu__link--sublist-caret::after {
+  opacity: 0.5;
+}
+
+/* Page. */
+.theme-doc-markdown {
+  max-width: 760px;
+}
+
+.theme-doc-markdown h1 {
+  margin-bottom: 20px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.048em;
+}
+
+.theme-doc-markdown h2 {
+  margin-top: 56px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.theme-doc-markdown h3 {
+  margin-top: 36px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.theme-doc-markdown h4 {
+  font-size: 16px;
+}
+
+.theme-doc-markdown strong {
+  color: var(--bw-heading);
   font-weight: 600;
 }
 
-.menu__caret:before,
-.menu__link--sublist-caret:after {
-  opacity: 0.55;
-}
-
-.theme-doc-markdown {
-  max-width: 48rem;
-}
-
 .theme-doc-markdown a {
-  text-decoration: none;
+  text-underline-offset: 3px;
 }
 
-.theme-doc-markdown a:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.theme-doc-markdown li::marker {
+  color: var(--bw-lavender);
 }
 
+.theme-doc-markdown code {
+  border: 0;
+  background: var(--ifm-code-background);
+  color: var(--bw-heading);
+  overflow-wrap: anywhere;
+}
+
+.hash-link::before {
+  color: var(--bw-text-soft);
+}
+
+.breadcrumbs__link {
+  color: var(--bw-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Tables: spaced, not ruled. Rows are told apart by a soft highlight on hover. */
 .theme-doc-markdown table {
   display: table;
   width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.theme-doc-markdown table thead,
+.theme-doc-markdown table thead tr,
+.theme-doc-markdown table tr {
+  border: 0;
+  background: transparent;
 }
 
 .theme-doc-markdown th,
 .theme-doc-markdown td {
-  border-color: var(--bifrost-border);
+  padding: 10px 16px 10px 0;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
 }
 
 .theme-doc-markdown th {
-  background: rgba(66, 98, 243, 0.08);
-  color: var(--bifrost-text);
+  background: transparent;
+  color: var(--bw-label);
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
-.theme-doc-markdown code {
-  border: 1px solid var(--bifrost-border);
-  background: rgba(28, 26, 49, 0.85);
-  color: var(--bifrost-text);
+.theme-doc-markdown th:first-child,
+.theme-doc-markdown td:first-child {
+  padding-left: 12px;
 }
 
+.theme-doc-markdown tbody tr {
+  transition: background-color 300ms var(--bw-ease);
+}
+
+.theme-doc-markdown tbody tr:hover {
+  background: rgb(226 232 255 / 4%);
+}
+
+.theme-doc-markdown tbody td:first-child {
+  border-radius: 12px 0 0 12px;
+  color: var(--bw-heading);
+  font-weight: 500;
+}
+
+.theme-doc-markdown tbody td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* Code: the 20px card surface with a hairline edge. */
 .theme-code-block {
-  border: 1px solid var(--bifrost-border);
-  box-shadow: none !important;
-  background: #0b0d20 !important;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bw-surface) !important;
+  box-shadow: var(--bw-hairline) !important;
 }
 
 .prism-code {
   background: transparent !important;
 }
 
-div[class*='codeBlockTitle'] {
-  background: rgba(28, 26, 49, 0.9) !important;
-  border-bottom: 1px solid var(--bifrost-border) !important;
-  color: var(--bifrost-text-muted) !important;
-  font-size: 0.8rem !important;
-  font-weight: 500 !important;
+div[class*="codeBlockTitle"] {
+  border-bottom: 1px solid var(--bw-line) !important;
+  background: transparent !important;
+  color: var(--bw-label) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
 }
 
+/* Admonitions are cards with a caption, as on docs.xrptoolkit.com. */
 .alert {
-  --ifm-alert-background-color: rgba(28, 26, 49, 0.7);
-  --ifm-alert-background-color-highlight: rgba(255, 255, 255, 0.04);
-  --ifm-alert-border-color: var(--bifrost-border);
-  --ifm-alert-foreground-color: var(--bifrost-text);
-  border-width: 1px;
-  border-left-width: 3px;
-  border-radius: 8px;
-  box-shadow: none;
+  --ifm-alert-background-color: transparent;
+  --ifm-alert-background-color-highlight: rgb(255 255 255 / 4%);
+  --ifm-alert-foreground-color: var(--bw-text);
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bw-surface);
+  box-shadow: var(--bw-hairline);
 }
 
-.alert--info {
-  --ifm-alert-border-color: var(--bifrost-info);
-  --ifm-alert-background-color: rgba(183, 198, 255, 0.08);
+.alert [class*="admonitionHeading"] {
+  margin-bottom: 6px;
+  color: var(--bw-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
 }
 
-.alert--warning {
-  --ifm-alert-border-color: var(--bifrost-warning);
-  --ifm-alert-background-color: rgba(249, 138, 16, 0.08);
-}
-
-.alert--success {
-  --ifm-alert-border-color: var(--bifrost-success);
-  --ifm-alert-background-color: rgba(109, 191, 110, 0.08);
-}
-
-.alert--danger {
-  --ifm-alert-border-color: var(--bifrost-danger);
-  --ifm-alert-background-color: rgba(248, 113, 113, 0.08);
-}
-
-.alert [class*='admonitionIcon'] {
+.alert [class*="admonitionIcon"] {
   display: none;
 }
 
-.breadcrumbs__link {
-  color: var(--bifrost-text-muted);
+.alert--success [class*="admonitionHeading"] {
+  color: var(--bw-good);
 }
 
+.alert--warning,
+.alert--danger {
+  background: var(--bw-warn-ground);
+  box-shadow: inset 0 0 0 1px var(--bw-warn-line);
+}
+
+.alert--warning [class*="admonitionHeading"] {
+  color: var(--bw-warn-text);
+}
+
+.alert--danger [class*="admonitionHeading"] {
+  color: var(--bw-danger);
+}
+
+/* Previous and next page: cards. */
 .pagination-nav__link {
-  border-color: var(--bifrost-border);
-  background: transparent;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bw-surface);
+  box-shadow: var(--bw-hairline);
+  transition: transform 500ms var(--bw-ease);
 }
 
 .pagination-nav__link:hover {
-  border-color: var(--bifrost-primary);
-  background: rgba(66, 98, 243, 0.06);
+  border: 0;
+  transform: translateY(-2px);
 }
 
 .pagination-nav__sublabel {
-  color: var(--bifrost-text-muted);
+  color: var(--bw-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.pagination-nav__label {
+  color: var(--bw-heading);
+  font-weight: 600;
+}
+
+/* On this page. */
+.table-of-contents {
+  border-left: 1px solid var(--bw-line) !important;
 }
 
 .table-of-contents__link {
-  color: var(--bifrost-text-muted);
-  font-size: 0.85rem;
+  color: var(--bw-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 300ms var(--bw-ease);
 }
 
 .table-of-contents__link--active,
 .table-of-contents__link:hover {
-  color: var(--bifrost-text);
-}
-
-.footer {
-  border-top: 1px solid var(--bifrost-border);
-  background: #020119;
-}
-
-.footer__copyright {
-  color: var(--bifrost-text-muted);
-  font-size: 0.85rem;
+  color: var(--bw-heading);
 }
 
 .theme-doc-toc-mobile {
-  border-color: var(--bifrost-border);
-  background: var(--bifrost-bg-elevated);
+  border: 0;
+  border-radius: 20px;
+  background: var(--bw-surface);
+  box-shadow: var(--bw-hairline);
 }
 
 .theme-doc-footer {
-  border-top-color: var(--bifrost-border);
+  border-top: 0;
 }
 
-.hash-link:before {
-  color: var(--bifrost-text-muted);
+.theme-edit-this-page {
+  color: var(--bw-text-muted);
+  font-size: 14px;
+}
+
+/* Footer: three indexed columns and a bottom line, as on the Bifrost Wallet site. */
+.footer {
+  padding: 72px 0 40px;
+  border-top: 1px solid var(--bw-line);
+  background: var(--bw-ground);
+}
+
+.footer .container {
+  max-width: 1080px;
+}
+
+.footer__links {
+  margin: 0;
+  border-top: 1px solid var(--bw-line);
+  counter-reset: footer-column;
+}
+
+.footer__col {
+  padding: 20px 0 0 24px;
+  border-left: 1px solid var(--bw-line);
+  counter-increment: footer-column;
+}
+
+.footer__col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.footer__title {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer__title::before {
+  content: "0" counter(footer-column);
+  color: var(--bw-lavender);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer__item {
+  padding: 6px 0;
+}
+
+.footer__link-item {
+  color: rgb(214 221 250 / 66%);
+  font-weight: 500;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 5px;
+  transition:
+    color 300ms var(--bw-ease),
+    text-decoration-color 300ms var(--bw-ease);
+}
+
+.footer__link-item:hover {
+  color: var(--bw-heading);
+  text-decoration-color: rgb(201 211 255 / 60%);
+}
+
+.footer__bottom {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bw-line);
+  text-align: left;
+}
+
+.footer__copyright {
+  color: var(--bw-label);
+  font-size: 13px;
+}
+
+@media (max-width: 996px) {
+  .navbar__link.navbar-aurora {
+    display: none;
+  }
+
+  .footer__col,
+  .footer__col:first-child {
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--bw-line);
+    border-left: 0;
+  }
+
+  .footer__links {
+    border-top: 0;
+  }
 }
 
 /* Replaces theme-classic SVG sprite style="display: none;" (CSP style-src-attr). */

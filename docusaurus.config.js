@@ -49,7 +49,8 @@ const config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: "",
+      // Shown beside the logo as a small "Docs" tag, as on docs.xrptoolkit.com.
+      title: "Docs",
       logo: {
         alt: "Bifrost Wallet",
         src: "img/logo.svg",
@@ -57,20 +58,54 @@ const config = {
       },
       items: [
         {
-          href: "https://bifrostwallet.com",
-          label: "Website",
-          position: "right",
-        },
-        {
           href: "https://support.bifrostwallet.com",
           label: "Support",
           position: "right",
+        },
+        {
+          // The "aurora glass" call to action from the Bifrost Wallet site.
+          href: "https://bifrostwallet.com",
+          label: "Get Bifrost Wallet",
+          position: "right",
+          className: "navbar-aurora",
         },
       ],
     },
     footer: {
       style: "dark",
-      copyright: `© ${new Date().getFullYear()} Bifrost Software Ltd`,
+      links: [
+        {
+          title: "Bifrost Wallet",
+          items: [
+            { label: "Website", href: "https://bifrostwallet.com" },
+            { label: "XRP Wallet", href: "https://bifrostwallet.com/wallets/xrp-wallet/" },
+            { label: "Flare Wallet", href: "https://bifrostwallet.com/wallets/flare-wallet/" },
+            { label: "Security", href: "https://bifrostwallet.com/security/" },
+          ],
+        },
+        {
+          title: "Developers",
+          items: [
+            { label: "Quickstart", to: "/" },
+            { label: "WalletConnect", to: "/integrate/walletconnect/" },
+            { label: "Web3 Injection", to: "/integrate/web3-injection/" },
+            { label: "List an asset", to: "/list/" },
+            { label: "GitHub", href: "https://github.com/bifrostwallet" },
+          ],
+        },
+        {
+          title: "Get the app",
+          items: [
+            { label: "App Store", href: "https://apps.apple.com/app/bifrost-wallet/id1577198351" },
+            {
+              label: "Google Play",
+              href: "https://play.google.com/store/apps/details?id=com.bifrostwallet.app",
+            },
+            { label: "Support", href: "https://support.bifrostwallet.com" },
+          ],
+        },
+      ],
+      copyright: "Your keys never leave your wallet. © Bifrost Software Ltd",
     },
     prism: {
       theme: prismThemes.oneDark,
