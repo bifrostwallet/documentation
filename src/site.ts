@@ -39,7 +39,6 @@ export const NAV: readonly NavGroup[] = [
     title: "In-app browser",
     pages: [
       "/integrate/web3-injection/",
-      "/integrate/web3-injection/getting-started/",
       "/integrate/web3-injection/methods/",
       "/integrate/web3-injection/events/",
       "/integrate/web3-injection/chains/",
@@ -51,5 +50,12 @@ export const NAV: readonly NavGroup[] = [
   },
 ];
 
-/** Addresses that no longer have a page, sent to their closest one. None yet. */
-export const REDIRECTS: Readonly<Record<string, string>> = {};
+/**
+ * Addresses that no longer have a page, sent to their closest one. Each
+ * becomes `<path>/index.html` with a meta refresh, so both `<path>` and
+ * `<path>/` keep working on the bucket.
+ */
+export const REDIRECTS: Readonly<Record<string, string>> = {
+  // Getting started was folded into the in-app browser overview.
+  "/integrate/web3-injection/getting-started": "/integrate/web3-injection/",
+};

@@ -6,7 +6,7 @@ import { buildSite, pathFor } from "../src/build.js";
 import { contentSecurityPolicy } from "../src/headers.js";
 import { highlight } from "../src/highlight.js";
 import { parseFrontMatter, renderMarkdown } from "../src/markdown.js";
-import { NAV } from "../src/site.js";
+import { NAV, REDIRECTS } from "../src/site.js";
 
 // `./yarn test` runs from the repository root.
 const ROOT = process.cwd();
@@ -15,7 +15,7 @@ const result = buildSite(ROOT);
 
 /**
  * Every address the Docusaurus site served. Wallet registries and dapp
- * developers link to these, so each must still be a page.
+ * developers link to these, so each must still be a page or redirect to one.
  */
 const PUBLISHED = [
   "/",
@@ -34,9 +34,13 @@ const PUBLISHED = [
   "/list/consuming-assets/",
 ];
 
-test("every published address is still a page", () => {
+test("every published address is still a page or a redirect", () => {
   for (const path of PUBLISHED) {
-    assert.ok(result.pages.has(path), `${path} is gone`);
+    const target = REDIRECTS[path.replace(/\/$/, "")];
+    assert.ok(result.pages.has(path) || target !== undefined, `${path} is gone`);
+    if (target !== undefined) {
+      assert.ok(result.pages.has(target), `${path} redirects to ${target}, which has no page`);
+    }
     const file = path === "/" ? "index.html" : join(path, "index.html");
     assert.ok(existsSync(join(OUT, file)), `${file} missing`);
   }
