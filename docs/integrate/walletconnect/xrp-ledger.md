@@ -60,7 +60,7 @@ Set `submit: false` if you want a signed payload to broadcast yourself (you must
 
 ### xrpl_signTransactionFor
 
-Add one signature to a multi-signed transaction. The connected account must be on the signer list of the account in `tx_json.Account`. Bifrost Wallet signs the transaction exactly as sent, returns its own `Signers` entry, and never submits. Your dapp collects signatures from enough signers to reach the quorum, combines the entries and submits the transaction itself.
+Add one signature to a multi-signed transaction. The connected account must be on the signer list of the account in `tx_json.Account`. Bifrost Wallet signs the transaction exactly as sent — the user cannot change the fee — returns its own `Signers` entry, and never submits. Your dapp collects signatures from enough signers to reach the quorum, combines the entries and submits the transaction itself.
 
 **Params**
 
@@ -75,8 +75,9 @@ Add one signature to a multi-signed transaction. The connected account must be o
 
 * `Account` is not `tx_signer`. To sign for the connected account itself, use `xrpl_signTransaction`.
 * `SigningPubKey` is `""` or left out.
-* `Sequence` (or `TicketSequence`) and `Fee` are set. A multi-signed transaction pays a higher fee: the base fee × (1 + number of signers).
+* `Sequence` and `Fee` are set. To use a Ticket, set `Sequence` to `0` and add `TicketSequence`. A multi-signed transaction pays a higher fee: the base fee × (1 + number of signers).
 * It is not a `Batch`.
+* `Destination` is a classic address, not an X-address.
 
 Bifrost Wallet removes `NetworkID` before signing, so leave it out of the transaction you combine.
 
