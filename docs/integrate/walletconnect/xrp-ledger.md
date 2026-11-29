@@ -77,7 +77,6 @@ Add one signature to a multi-signed transaction. The connected account must be o
 * `SigningPubKey` is `""` or left out.
 * `Sequence` and `Fee` are set. To use a Ticket, set `Sequence` to `0` and add `TicketSequence`. A multi-signed transaction pays a higher fee: the base fee × (1 + number of signers).
 * It is not a `Batch`.
-* `Destination` is a classic address, not an X-address.
 
 Bifrost Wallet removes `NetworkID` before signing, so leave it out of the transaction you combine.
 
