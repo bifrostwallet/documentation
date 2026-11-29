@@ -8,7 +8,7 @@ A small static site generator in TypeScript, the same one as docs.xrptoolkit.com
 
 - Pages are Markdown in `docs/`. `docs/list/ftso-provider.md` becomes `/list/ftso-provider/`, and `docs/list/index.md` becomes `/list/`.
 - The menu lives in `src/site.ts`. Every page must be listed there exactly once.
-- Code is highlighted at build time by `src/highlight.ts`, for JavaScript, TypeScript, JSON and shell. It marks tokens with classes; the stylesheet colours them.
+- Code is highlighted at build time by `src/highlight.ts`, for JavaScript, TypeScript, JSON and shell. It marks tokens with classes; the stylesheet colours them. It is the same file as in docs.xrptoolkit.com; keep the two identical.
 - The build fails on:
   - a broken internal link or heading anchor
   - a page missing from the menu
