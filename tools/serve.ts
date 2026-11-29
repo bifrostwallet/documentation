@@ -3,12 +3,6 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { securityHeaders } from "../src/headers.js";
 
-/**
- * Serves `build/` the way the bucket does: `/path/` serves `path/index.html`,
- * a slashless `/path` redirects to `/path/`, and anything else missing gets
- * `404.html`. The production security headers are sent, so a page that would
- * break under the Content-Security-Policy breaks here too. Local use only.
- */
 const ROOT = join(process.cwd(), "build");
 const PORT = Number(process.env.PORT ?? 4173);
 

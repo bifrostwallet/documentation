@@ -1,8 +1,3 @@
-/**
- * Response headers for the static host (the load balancer's backend bucket).
- * The site has no scripts at all, so the policy allows none. Pages, styles,
- * fonts and images come from the site itself; nothing else is reachable.
- */
 export function contentSecurityPolicy(): string {
   const directives: [string, string[]][] = [
     ["default-src", ["'none'"]],

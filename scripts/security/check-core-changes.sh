@@ -15,15 +15,18 @@ SECURITY_STAGED_FILES=$(git diff --cached --name-only -- \
   'yarn.config.js' \
   'yarn' \
   '.yarn/**' \
+  '.pnp.cjs' \
+  '.pnp.loader.mjs' \
   '.github/**' \
   '.git-hooks/**' \
+  '.claude/**' \
   'scripts/install-git-hooks.sh' \
   '.node-version' \
   '.nvmrc' \
   '.gitignore' \
   '.gitattributes' \
   '.env*' \
-  'tsconfig.json' \
+  '*tsconfig*.json' \
   'scripts/security/**')
 
 if [ -n "$SECURITY_STAGED_FILES" ]; then

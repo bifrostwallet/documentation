@@ -1,13 +1,5 @@
 import { escapeHtml } from "./html.js";
 
-/**
- * A small build-time highlighter for the languages these docs use:
- * JavaScript, TypeScript, JSON and shell. It marks comments, strings,
- * keywords, numbers, literals and function names with classes; the
- * stylesheet colours them. It reads tokens, not grammar, which is enough for
- * example code. Anything else is printed as plain, escaped text.
- */
-
 type Kind =
   | "comment"
   | "string"
@@ -102,7 +94,6 @@ const RULES: Readonly<Record<string, readonly Rule[]>> = {
   sh: SHELL_RULES,
 };
 
-/** Highlighted HTML for `code` in `language`; plain escaped text for any other language. */
 export function highlight(code: string, language: string): string {
   const rules = RULES[language];
   if (rules === undefined) {

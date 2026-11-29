@@ -1,12 +1,3 @@
-/**
- * The documentation's navigation. Every page in `docs/` must appear here
- * exactly once (the build checks it), so the sidebar, previous/next links and
- * the sitemap cannot drift from the files.
- *
- * Paths are the public URLs. Wallet registries and dapp developers link to
- * them, so a page keeps its path when it moves in the menu.
- */
-
 export interface NavGroup {
   readonly title: string;
   readonly pages: readonly string[];
@@ -50,12 +41,6 @@ export const NAV: readonly NavGroup[] = [
   },
 ];
 
-/**
- * Addresses that no longer have a page, sent to their closest one. Each
- * becomes `<path>/index.html` with a meta refresh, so both `<path>` and
- * `<path>/` keep working on the bucket.
- */
 export const REDIRECTS: Readonly<Record<string, string>> = {
-  // Getting started was folded into the in-app browser overview.
   "/integrate/web3-injection/getting-started": "/integrate/web3-injection/",
 };

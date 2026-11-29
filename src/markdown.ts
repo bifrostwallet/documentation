@@ -4,9 +4,7 @@ import { escapeHtml } from "./html.js";
 
 export interface FrontMatter {
   readonly title: string;
-  /** Shorter title for the menu, if the page title is long or repeats its group. */
   readonly nav?: string;
-  /** One sentence: shown under the title and used as the meta description. */
   readonly description: string;
 }
 
@@ -18,14 +16,9 @@ export interface Heading {
 export interface RenderedPage {
   readonly html: string;
   readonly headings: readonly Heading[];
-  /** Every href in the page, for the link check. */
   readonly links: readonly string[];
 }
 
-/**
- * Reads the block between the leading `---` lines: `key: value` only.
- * Anything else fails the build rather than being guessed at.
- */
 export function parseFrontMatter(
   source: string,
   file: string,
@@ -59,6 +52,12 @@ export function parseFrontMatter(
   if (/^# /m.test(prose)) {
     throw new Error(`${file}: the title comes from front matter; remove the "# " heading`);
   }
+  if (/^:::/m.test(prose)) {
+    throw new Error(`${file}: use "> [!NOTE]" or "> [!WARNING]" instead of ":::" admonitions`);
+  }
+  if (/^```\S*[ \t]+\S/m.test(body)) {
+    throw new Error(`${file}: a code block names only its language; drop titles such as title="…"`);
+  }
   return { meta: { title, description, ...(nav === undefined ? {} : { nav }) }, body };
 }
 
@@ -77,12 +76,6 @@ const CALLOUTS: Readonly<Record<string, string>> = {
   WARNING: "Careful",
 };
 
-/**
- * Markdown to HTML. Raw HTML in the source is escaped, not passed through, so
- * a page cannot add a script or an inline style the Content-Security-Policy
- * would have to allow. Callouts use GitHub's alert syntax (`> [!NOTE]`). Code
- * is highlighted at build time with classes, never inline styles.
- */
 export function renderMarkdown(body: string): RenderedPage {
   const headings: Heading[] = [];
   const links: string[] = [];
@@ -150,7 +143,6 @@ export function renderMarkdown(body: string): RenderedPage {
   return { html, headings, links };
 }
 
-/** The small caption on a code block, in place of a file name. */
 const LANGUAGE_LABEL: Readonly<Record<string, string>> = {
   javascript: "JavaScript",
   js: "JavaScript",

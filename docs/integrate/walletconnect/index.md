@@ -12,7 +12,7 @@ Bifrost Wallet is a [WalletConnect](https://walletconnect.com/) **certified wall
 | --- | --- | --- | --- |
 | `eip155` | EVM networks | `eth_*`, `personal_sign`, typed data, … | Session CAIP-10 **or** `eth_accounts` |
 | `bip122` | Bitcoin, Litecoin, Dogecoin | `sendTransfer`, `getAccountAddresses`, `signPsbt`, `signMessage` | Session CAIP-10, `bip122_addressesChanged`, or `getAccountAddresses` |
-| `xrpl` | XRP Ledger | `xrpl_signTransaction` only | Session CAIP-10 only (no get-accounts RPC) |
+| `xrpl` | XRP Ledger | `xrpl_signTransaction`, `xrpl_signTransactionFor` (multi-signing) | Session CAIP-10 only (no get-accounts RPC) |
 
 ## Important constraints
 

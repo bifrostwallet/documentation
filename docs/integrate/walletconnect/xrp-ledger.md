@@ -32,12 +32,15 @@ Reown’s XRPL RPC only defines signing methods; address discovery is session me
 
 ## Methods
 
-Bifrost supports **one** XRPL session method:
+Bifrost supports two XRPL session methods:
 
-| Method | Supported |
+| Method | Use |
 | --- | --- |
-| `xrpl_signTransaction` | yes |
-| `xrpl_signTransactionFor` | no (multi-sign; Reown documents it, Bifrost does not) |
+| `xrpl_signTransaction` | Sign a transaction alone: for the connected account, or for an account whose regular key the connected account holds |
+| `xrpl_signTransactionFor` | Add the connected account’s signature to a multi-signed transaction |
+
+> [!NOTE]
+> Older Bifrost Wallet versions do not have `xrpl_signTransactionFor`. **Propose it under `optionalNamespaces`**, keep `xrpl_signTransaction` in `requiredNamespaces`, and check `session.namespaces.xrpl.methods` before you call it. A required method the wallet lacks fails the whole connection.
 
 ### xrpl_signTransaction
 
@@ -54,6 +57,65 @@ Sign an XRPL transaction. Bifrost can autofill missing fields and optionally sub
 **Result:** `{ tx_json }` — signed transaction envelope fields returned by the wallet (includes autofilled fields, `TxnSignature`, and usually `hash` when submitted).
 
 Set `submit: false` if you want a signed payload to broadcast yourself (you must serialize to `tx_blob` and submit to an XRPL node).
+
+**Signing with a regular key.** If the connected account is another account’s regular key, send `xrpl_signTransaction` with that other account in `tx_json.Account`. Bifrost Wallet signs with the connected account’s key and returns a single signature: `SigningPubKey` and `TxnSignature` at the top level. The confirmation shows the account the transaction is for. **Do not use `xrpl_signTransactionFor` for this** — it returns a `Signers` entry, which the ledger refuses for an account without a signer list.
+
+### xrpl_signTransactionFor
+
+Add one signature to a multi-signed transaction. The connected account must be on the signer list of the account in `tx_json.Account`. Bifrost Wallet signs the transaction exactly as sent, returns its own `Signers` entry, and never submits. Your dapp collects signatures from enough signers to reach the quorum, combines the entries and submits the transaction itself.
+
+**Params**
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tx_signer` | string | required | The connected account’s classic address. It signs as this signer. |
+| `tx_json` | object | required | The complete transaction for the multi-signed account |
+| `autofill` | boolean | — | Must be `false`. Every signer must sign the same transaction. |
+| `submit` | boolean | — | Must be `false`. Submit once enough signers have signed. |
+
+**Rules for `tx_json`.** Bifrost Wallet refuses the request unless all of these hold:
+
+* `Account` is not `tx_signer`. To sign for the connected account itself, use `xrpl_signTransaction`.
+* `SigningPubKey` is `""` or left out.
+* `Sequence` (or `TicketSequence`) and `Fee` are set. A multi-signed transaction pays a higher fee: the base fee × (1 + number of signers).
+* It is not a `Batch`.
+
+Bifrost Wallet removes `NetworkID` before signing, so leave it out of the transaction you combine.
+
+**Result:** `{ tx_json }` — the transaction you sent with `SigningPubKey: ""` and a `Signers` array holding only this signer’s entry (`Account`, `SigningPubKey`, `TxnSignature`). Merge the entries from every signer, sort them by account ID, and submit.
+
+```javascript
+const methods = session.namespaces.xrpl?.methods ?? [];
+if (!methods.includes("xrpl_signTransactionFor")) {
+  throw new Error("This wallet cannot multi-sign");
+}
+
+const result = await client.request({
+  topic: session.topic,
+  chainId: "xrpl:0",
+  request: {
+    method: "xrpl_signTransactionFor",
+    params: {
+      tx_signer: address,
+      autofill: false,
+      submit: false,
+      tx_json: {
+        TransactionType: "Payment",
+        Account: multiSignedAccount,
+        Destination: "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe",
+        Amount: "1000000",
+        Sequence: 42,
+        Fee: "36", // 12 drops × (1 + 2 signers)
+        LastLedgerSequence: 90000000,
+        SigningPubKey: "",
+      },
+    },
+  },
+});
+
+const [entry] = result.tx_json.Signers;
+console.log(entry.Signer.Account, entry.Signer.TxnSignature);
+```
 
 ### Supported TransactionType values
 
@@ -98,6 +160,13 @@ const { uri, approval } = await client.connect({
   requiredNamespaces: {
     xrpl: {
       methods: ["xrpl_signTransaction"],
+      chains: ["xrpl:0"],
+      events: [],
+    },
+  },
+  optionalNamespaces: {
+    xrpl: {
+      methods: ["xrpl_signTransactionFor"],
       chains: ["xrpl:0"],
       events: [],
     },
@@ -165,5 +234,6 @@ Propose `events: []` for XRPL unless you need something specific. Do not rely on
 ## References
 
 * [XRPL transaction formats](https://xrpl.org/docs/references/protocol/transactions)
+* [XRPL multi-signing](https://xrpl.org/docs/concepts/accounts/multi-signing)
 * [Reown XRPL RPC](https://docs.reown.com/advanced/multichain/rpc-reference/xrpl-rpc)
 * [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md)

@@ -17,11 +17,12 @@
     "test": "./yarn build && ./yarn node --test \"dist-node/test/**/*.test.js\"",
     "typecheck": "./yarn tsc --noEmit -p tsconfig.json",
     "preinstall": "./scripts/security/require-verified-yarn.sh && ./scripts/security/block-ide-autostart-hooks.sh",
-    "prepare": "./scripts/security/require-verified-yarn.sh && ./scripts/security/block-ide-autostart-hooks.sh && ./scripts/install-git-hooks.sh",
+    "postinstall": "./scripts/install-git-hooks.sh",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "lint:shell": "./scripts/lint-shell.sh",
     "lint:yaml": "./scripts/lint-yaml.sh",
+    "lint:comments": "./scripts/lint-comments.sh",
     "security:check": "./scripts/security/security-checks.sh",
     "security:verify-node": "./scripts/security/verify-node-version.sh",
     "security:verify-yarn-binary": "./scripts/security/verify-yarn-hash.sh",
@@ -30,10 +31,12 @@
     "security:yarn-binary:upgrade": "./scripts/security/yarn-binary.sh upgrade",
     "security:require-verified-yarn": "./scripts/security/require-verified-yarn.sh",
     "security:block-ide-hooks": "./scripts/security/block-ide-autostart-hooks.sh",
-    "security:audit-deps": "./yarn npm audit --recursive"
+    "security:audit-deps": "./yarn npm audit --recursive",
+    "security:verify-attestations": "./scripts/security/verify-attestations.sh",
+    "security:verify-attestations:update": "./scripts/security/verify-attestations.sh update"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.3",
     "@types/node": "24.13.3",
     "marked": "18.1.2",
     "typescript": "5.9.3"

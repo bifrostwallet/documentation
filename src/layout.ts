@@ -166,7 +166,6 @@ export function renderNotFound(stylesheet: string, pages: ReadonlyMap<string, Pa
   return `${head(`Page not found · ${SITE_NAME}`, "This page does not exist.", `${SITE_URL}/404.html`, stylesheet, '<meta name="robots" content="noindex">\n')}\n${frame("", pages, main)}`;
 }
 
-/** A page left at an old address. Meta refresh, since the bucket cannot send redirects of its own. */
 export function renderRedirect(target: string): string {
   const url = `${SITE_URL}${target}`;
   return `<!doctype html>

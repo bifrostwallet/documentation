@@ -29,7 +29,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["@bifrostwallet/documentation", "workspace:."],\
-          ["@biomejs/biome", "npm:2.5.15"],\
+          ["@biomejs/biome", "npm:2.6.3"],\
           ["@types/node", "npm:24.13.3"],\
           ["marked", "npm:18.1.2"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
@@ -42,7 +42,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["@bifrostwallet/documentation", "workspace:."],\
-          ["@biomejs/biome", "npm:2.5.15"],\
+          ["@biomejs/biome", "npm:2.6.3"],\
           ["@types/node", "npm:24.13.3"],\
           ["marked", "npm:18.1.2"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
@@ -51,90 +51,110 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@biomejs/biome", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/cache/@biomejs-biome-npm-2.5.15-809d3bddf3-8c8f270eb8.zip/node_modules/@biomejs/biome/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/cache/@biomejs-biome-npm-2.6.3-19b47149ec-cbe3c3b5d4.zip/node_modules/@biomejs/biome/",\
         "packageDependencies": [\
-          ["@biomejs/biome", "npm:2.5.15"],\
-          ["@biomejs/cli-darwin-arm64", "npm:2.5.15"],\
-          ["@biomejs/cli-darwin-x64", "npm:2.5.15"],\
-          ["@biomejs/cli-linux-arm64", "npm:2.5.15"],\
-          ["@biomejs/cli-linux-arm64-musl", "npm:2.5.15"],\
-          ["@biomejs/cli-linux-x64", "npm:2.5.15"],\
-          ["@biomejs/cli-linux-x64-musl", "npm:2.5.15"],\
-          ["@biomejs/cli-win32-arm64", "npm:2.5.15"],\
-          ["@biomejs/cli-win32-x64", "npm:2.5.15"]\
+          ["@biomejs/biome", "npm:2.6.3"],\
+          ["@biomejs/cli-android-arm64", "npm:2.6.3"],\
+          ["@biomejs/cli-android-x64", "npm:2.6.3"],\
+          ["@biomejs/cli-darwin-arm64", "npm:2.6.3"],\
+          ["@biomejs/cli-darwin-x64", "npm:2.6.3"],\
+          ["@biomejs/cli-linux-arm64", "npm:2.6.3"],\
+          ["@biomejs/cli-linux-arm64-musl", "npm:2.6.3"],\
+          ["@biomejs/cli-linux-x64", "npm:2.6.3"],\
+          ["@biomejs/cli-linux-x64-musl", "npm:2.6.3"],\
+          ["@biomejs/cli-win32-arm64", "npm:2.6.3"],\
+          ["@biomejs/cli-win32-x64", "npm:2.6.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@biomejs/cli-android-arm64", [\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-android-arm64-npm-2.6.3-69936ad5ac/node_modules/@biomejs/cli-android-arm64/",\
+        "packageDependencies": [\
+          ["@biomejs/cli-android-arm64", "npm:2.6.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@biomejs/cli-android-x64", [\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-android-x64-npm-2.6.3-46abcbfd9a/node_modules/@biomejs/cli-android-x64/",\
+        "packageDependencies": [\
+          ["@biomejs/cli-android-x64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-darwin-arm64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-darwin-arm64-npm-2.5.15-5824259015/node_modules/@biomejs/cli-darwin-arm64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-darwin-arm64-npm-2.6.3-303cd5bf43/node_modules/@biomejs/cli-darwin-arm64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-darwin-arm64", "npm:2.5.15"]\
+          ["@biomejs/cli-darwin-arm64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-darwin-x64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-darwin-x64-npm-2.5.15-22abedbb71/node_modules/@biomejs/cli-darwin-x64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-darwin-x64-npm-2.6.3-0f5cf50dd1/node_modules/@biomejs/cli-darwin-x64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-darwin-x64", "npm:2.5.15"]\
+          ["@biomejs/cli-darwin-x64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-linux-arm64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-arm64-npm-2.5.15-b5fd20baf6/node_modules/@biomejs/cli-linux-arm64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-arm64-npm-2.6.3-9b449d1f4c/node_modules/@biomejs/cli-linux-arm64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-linux-arm64", "npm:2.5.15"]\
+          ["@biomejs/cli-linux-arm64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-linux-arm64-musl", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-arm64-musl-npm-2.5.15-6a4065433a/node_modules/@biomejs/cli-linux-arm64-musl/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-arm64-musl-npm-2.6.3-6134437a25/node_modules/@biomejs/cli-linux-arm64-musl/",\
         "packageDependencies": [\
-          ["@biomejs/cli-linux-arm64-musl", "npm:2.5.15"]\
+          ["@biomejs/cli-linux-arm64-musl", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-linux-x64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-x64-npm-2.5.15-42b2511ce8/node_modules/@biomejs/cli-linux-x64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-x64-npm-2.6.3-79e96b6e63/node_modules/@biomejs/cli-linux-x64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-linux-x64", "npm:2.5.15"]\
+          ["@biomejs/cli-linux-x64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-linux-x64-musl", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-x64-musl-npm-2.5.15-fc5a20e885/node_modules/@biomejs/cli-linux-x64-musl/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-linux-x64-musl-npm-2.6.3-ecfd43987e/node_modules/@biomejs/cli-linux-x64-musl/",\
         "packageDependencies": [\
-          ["@biomejs/cli-linux-x64-musl", "npm:2.5.15"]\
+          ["@biomejs/cli-linux-x64-musl", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-win32-arm64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-win32-arm64-npm-2.5.15-8301594a6d/node_modules/@biomejs/cli-win32-arm64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-win32-arm64-npm-2.6.3-b877a35c21/node_modules/@biomejs/cli-win32-arm64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-win32-arm64", "npm:2.5.15"]\
+          ["@biomejs/cli-win32-arm64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@biomejs/cli-win32-x64", [\
-      ["npm:2.5.15", {\
-        "packageLocation": "./.yarn/unplugged/@biomejs-cli-win32-x64-npm-2.5.15-90dcf514f2/node_modules/@biomejs/cli-win32-x64/",\
+      ["npm:2.6.3", {\
+        "packageLocation": "./.yarn/unplugged/@biomejs-cli-win32-x64-npm-2.6.3-f2ae303d5c/node_modules/@biomejs/cli-win32-x64/",\
         "packageDependencies": [\
-          ["@biomejs/cli-win32-x64", "npm:2.5.15"]\
+          ["@biomejs/cli-win32-x64", "npm:2.6.3"]\
         ],\
         "linkType": "HARD"\
       }]\

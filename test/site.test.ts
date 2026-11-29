@@ -8,15 +8,10 @@ import { highlight } from "../src/highlight.js";
 import { parseFrontMatter, renderMarkdown } from "../src/markdown.js";
 import { NAV, REDIRECTS } from "../src/site.js";
 
-// `./yarn test` runs from the repository root.
 const ROOT = process.cwd();
 const OUT = join(ROOT, "build");
 const result = buildSite(ROOT);
 
-/**
- * Every address the Docusaurus site served. Wallet registries and dapp
- * developers link to these, so each must still be a page or redirect to one.
- */
 const PUBLISHED = [
   "/",
   "/integrate/walletconnect/",
@@ -109,6 +104,12 @@ test("front matter is strict and the title comes from it", () => {
   assert.throws(() => parseFrontMatter("---\ntitle: A\n---\n", "x.md"));
   assert.throws(() => parseFrontMatter("---\ntitle: A\ndescription: B\nslug: /\n---\n", "x.md"));
   assert.throws(() => parseFrontMatter("---\ntitle: A\ndescription: B\n---\n# A\n", "x.md"));
+  assert.throws(() =>
+    parseFrontMatter("---\ntitle: A\ndescription: B\n---\n:::info\nx\n:::\n", "x.md"),
+  );
+  assert.throws(() =>
+    parseFrontMatter('---\ntitle: A\ndescription: B\n---\n```js title="a.js"\nx\n```\n', "x.md"),
+  );
   const { meta } = parseFrontMatter("---\ntitle: A\nnav: B\ndescription: C\n---\nbody", "x.md");
   assert.equal(meta.nav, "B");
 });

@@ -33,7 +33,6 @@ function markdownFiles(dir: string): string[] {
   });
 }
 
-/** `docs/index.md` is `/`, `docs/list/index.md` is `/list/`, `docs/list/ftso-provider.md` is `/list/ftso-provider/`. */
 export function pathFor(contentDir: string, file: string): string {
   const parts = relative(contentDir, file).split(sep);
   const last = parts.pop()?.replace(/\.md$/, "");
@@ -53,7 +52,6 @@ export function readPages(contentDir: string): Map<string, BuiltPage> {
   return pages;
 }
 
-/** Every internal link must reach a page (and its heading) or a file in `public/`. */
 export function checkLinks(pages: ReadonlyMap<string, BuiltPage>, publicDir: string): string[] {
   const problems: string[] = [];
   for (const page of pages.values()) {
@@ -85,7 +83,6 @@ export function checkLinks(pages: ReadonlyMap<string, BuiltPage>, publicDir: str
   return problems;
 }
 
-/** The navigation must list every page exactly once. */
 export function checkNavigation(pages: ReadonlyMap<string, BuiltPage>): string[] {
   const problems: string[] = [];
   const listed = NAV.flatMap((group) => group.pages);
@@ -120,11 +117,6 @@ function sitemap(pages: ReadonlyMap<string, BuiltPage>): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-/**
- * Builds the site into `build/` and the response headers into
- * `dist-node/security-headers.json`. Throws on a broken link or a page
- * missing from the navigation, so a broken site is never produced.
- */
 export function buildSite(root: string): BuildResult {
   const contentDir = join(root, "docs");
   const publicDir = join(root, "static");
@@ -147,7 +139,6 @@ export function buildSite(root: string): BuildResult {
   rmSync(outDir, { recursive: true, force: true });
   cpSync(publicDir, outDir, { recursive: true });
 
-  // The stylesheet is named after its content, so it can be cached for a year.
   const css = readFileSync(join(root, "src", "styles", "docs.css"), "utf8");
   const hash = createHash("sha256").update(css).digest("hex").slice(0, 12);
   const stylesheet = `/assets/docs.${hash}.css`;
