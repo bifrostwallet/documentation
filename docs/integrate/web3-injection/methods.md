@@ -1,4 +1,7 @@
-# Methods
+---
+title: Methods
+description: The JSON-RPC methods the injected provider supports.
+---
 
 All methods below are available on the injected `window.ethereum` provider in Bifrost’s in-app browser unless noted.
 
@@ -58,7 +61,7 @@ These methods are rejected by Bifrost:
 | `eth_decrypt` | Not implemented |
 | `eth_getEncryptionPublicKey` | Not implemented |
 
-Also not available on the injected provider (use [WalletConnect](../walletconnect/index.md) instead):
+Also not available on the injected provider (use [WalletConnect](/integrate/walletconnect/) instead):
 
 * `xrpl_signTransaction`
 * UTXO methods: `sendTransfer`, `getAccountAddresses`, `signPsbt`, `signMessage`

@@ -20,7 +20,8 @@ steps:
     args: ['-c', './yarn install --immutable']
   - name: node:24.22.3@sha256:9d266751ca3d7fdbe651c878ffd5ad0a42fed49a18c283509267c97f025b7496
     entrypoint: bash
-    args: ['-c', './yarn build']
+    # Builds build/, then checks it (links, published addresses, no scripts) before upload.
+    args: ['-c', './yarn test']
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:latest@sha256:aa2b2728a6f3eaf1d6d37409133fde8220b28460282f6983e3055b1b2c792228'
     entrypoint: bash
     args:

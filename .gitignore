@@ -83,3 +83,6 @@ cscope.out
 
 # Prefer .git-hooks/; common git-hook persistence drop.
 .husky/
+
+# Compiled generator and tests
+dist-node/

@@ -1,4 +1,7 @@
-# EVM Blockchains
+---
+title: EVM blockchains
+description: Chains, methods and examples for the eip155 namespace.
+---
 
 WalletConnect namespace: `eip155`.
 
@@ -16,7 +19,7 @@ Chains are offered according to the user’s mainnet/testnet mode. Use CAIP-2 ID
 
 Prefer the approved session accounts (CAIP-10). You can also call `eth_accounts` / `eth_requestAccounts` on the session.
 
-```javascript title="evm-accounts.js"
+```javascript
 // From session (always available after approval)
 const caip10 = session.namespaces.eip155?.accounts?.[0];
 // e.g. "eip155:14:0xabc…"
@@ -56,7 +59,7 @@ Session requests must include a `chainId` in CAIP-2 form (for example `eip155:14
 
 ## Connect + send transaction example
 
-```javascript title="evm-connect-and-send.js"
+```javascript
 import { SignClient } from "@walletconnect/sign-client";
 
 const client = await SignClient.init({
@@ -112,7 +115,7 @@ const txHash = await client.request({
 
 ### personal_sign example
 
-```javascript title="evm-personal-sign.js"
+```javascript
 const address = session.namespaces.eip155.accounts[0].split(":")[2];
 
 const signature = await client.request({
@@ -131,7 +134,7 @@ const signature = await client.request({
 
 ### eth_signTypedData_v4 example
 
-```javascript title="evm-typed-data.js"
+```javascript
 const address = session.namespaces.eip155.accounts[0].split(":")[2];
 
 const signature = await client.request({

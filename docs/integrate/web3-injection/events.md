@@ -1,4 +1,7 @@
-# Events
+---
+title: Events
+description: The events the injected provider emits, and how to subscribe to them.
+---
 
 Subscribe with `ethereum.on(eventName, handler)` and unsubscribe with `ethereum.removeListener`.
 
@@ -10,7 +13,7 @@ Subscribe with `ethereum.on(eventName, handler)` and unsubscribe with `ethereum.
 | `chainChanged` | hex `chainId` string | Active network changes |
 | `networkChanged` | decimal chain ID string | Same as `chainChanged` (MetaMask-compatible legacy) |
 
-```javascript title="listen.js"
+```javascript
 ethereum.on("accountsChanged", (accounts) => {
   if (accounts.length === 0) {
     // User disconnected this origin

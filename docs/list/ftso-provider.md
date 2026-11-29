@@ -1,4 +1,7 @@
-# Data provider
+---
+title: Data provider
+description: List your FTSO data provider and its validators on Flare and Songbird.
+---
 
 List your data provider (and its validators) so Bifrost Wallet and other apps can show your logo, description, and entity metadata on Flare and Songbird.
 
@@ -8,9 +11,8 @@ One listing covers your **provider identity** and nested **validator NodeIDs**.
 
 The [`ftso-signal-providers`](https://github.com/TowoLabs/ftso-signal-providers) repository is archived. Provider listings now live in the curated assets catalog published as [`@bifrostwallet/assets`](https://www.npmjs.com/package/@bifrostwallet/assets).
 
-:::info
-These listing requirements are a draft and open for discussion. We want feedback from as many providers as possible before the guidelines are fixed for 2027. Feedback is welcome.
-:::
+> [!NOTE]
+> These listing requirements are a draft and open for discussion. We want feedback from as many providers as possible before the guidelines are fixed for 2027. Feedback is welcome.
 
 ## Prerequisites
 
@@ -119,7 +121,7 @@ Curator bar for new providers to receive `listed: true` is still to be determine
 1. **Hide** providers without `listed` in searchable picker lists
 2. **Show** all providers when a choice is already made (confirmations, details)
 
-See [Consuming Assets](consuming-assets.md).
+See [Consuming assets](/list/consuming-assets/).
 
 ## References
 

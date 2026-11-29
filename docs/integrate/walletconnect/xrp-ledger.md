@@ -1,4 +1,7 @@
-# XRP Ledger
+---
+title: XRP Ledger
+description: Chains, methods, transaction rules and examples for the xrpl namespace.
+---
 
 WalletConnect namespace: `xrpl`.
 
@@ -13,7 +16,7 @@ WalletConnect namespace: `xrpl`.
 
 There is **no** `xrpl_getAccounts` (or similar) over WalletConnect. After session approval, read CAIP-10 accounts from the session and strip the chain prefix.
 
-```javascript title="xrpl-accounts.js"
+```javascript
 // After: const session = await approval();
 const caip10 = session.namespaces.xrpl?.accounts?.[0];
 // e.g. "xrpl:0:rN7n7otQDd6FczFgLdlqtyMVrn3LNU8Z"
@@ -36,9 +39,8 @@ Bifrost supports two XRPL session methods:
 | `xrpl_signTransaction` | Sign a transaction alone: for the connected account, or for an account whose regular key the connected account holds |
 | `xrpl_signTransactionFor` | Add the connected account’s signature to a multi-signed transaction |
 
-:::info
-Older Bifrost Wallet versions do not have `xrpl_signTransactionFor`. **Propose it under `optionalNamespaces`**, keep `xrpl_signTransaction` in `requiredNamespaces`, and check `session.namespaces.xrpl.methods` before you call it. A required method the wallet lacks fails the whole connection.
-:::
+> [!NOTE]
+> Older Bifrost Wallet versions do not have `xrpl_signTransactionFor`. **Propose it under `optionalNamespaces`**, keep `xrpl_signTransaction` in `requiredNamespaces`, and check `session.namespaces.xrpl.methods` before you call it. A required method the wallet lacks fails the whole connection.
 
 ### xrpl_signTransaction
 
@@ -82,7 +84,7 @@ Bifrost Wallet removes `NetworkID` before signing, so leave it out of the transa
 
 **Result:** `{ tx_json }` — the transaction you sent with `SigningPubKey: ""` and a `Signers` array holding only this signer’s entry (`Account`, `SigningPubKey`, `TxnSignature`). Merge the entries from every signer, sort them by account ID, and submit.
 
-```javascript title="xrpl-multisign.js"
+```javascript
 const methods = session.namespaces.xrpl?.methods ?? [];
 if (!methods.includes("xrpl_signTransactionFor")) {
   throw new Error("This wallet cannot multi-sign");
@@ -117,26 +119,31 @@ console.log(entry.Signer.Account, entry.Signer.TxnSignature);
 
 ### Supported TransactionType values
 
-* `Payment`
-* `TrustSet`
-* `OfferCreate`
-* `OfferCancel`
-* `NFTokenCreateOffer`
-* `NFTokenAcceptOffer`
-* `NFTokenCancelOffer`
-* `AMMDeposit`
-* `AMMWithdraw`
-* `AccountSet`
-* `AccountDelete`
-* `CheckCreate`
-* `CheckCash`
-* `CheckCancel`
+| Area | `TransactionType` |
+| --- | --- |
+| Payments | `Payment`, `CheckCreate`, `CheckCash`, `CheckCancel`, `EscrowCreate`, `EscrowFinish`, `EscrowCancel`, `PaymentChannelCreate`, `PaymentChannelFund`, `PaymentChannelClaim`, `DepositPreauth` |
+| Tokens and trust lines | `TrustSet`, `Clawback`, `MPTokenAuthorize`, `MPTokenIssuanceCreate`, `MPTokenIssuanceSet`, `MPTokenIssuanceDestroy` |
+| DEX and AMM | `OfferCreate`, `OfferCancel`, `AMMCreate`, `AMMDeposit`, `AMMWithdraw`, `AMMVote`, `AMMBid`, `AMMDelete`, `AMMClawback` |
+| NFTs | `NFTokenMint`, `NFTokenBurn`, `NFTokenModify`, `NFTokenCreateOffer`, `NFTokenAcceptOffer`, `NFTokenCancelOffer` |
+| Account | `AccountSet`, `AccountDelete`, `SetRegularKey`, `SignerListSet`, `TicketCreate`, `DelegateSet`, `LedgerStateFix` |
+| Credentials, DIDs, oracles and permissioned domains | `CredentialCreate`, `CredentialAccept`, `CredentialDelete`, `DIDSet`, `DIDDelete`, `OracleSet`, `OracleDelete`, `PermissionedDomainSet`, `PermissionedDomainDelete` |
 
-Other transaction types are rejected.
+Other transaction types are rejected, including `Batch` and the `XChain…` bridge transactions.
+
+### Transaction rules
+
+Bifrost checks `tx_json` before it shows the request to the user. A request that breaks one of these rules is rejected with error code `-32602` and is not shown:
+
+* **Known fields only.** `tx_json` may contain only the fields the XRP Ledger defines for its `TransactionType`, each in its standard JSON form. An unknown field, a missing required field or a value of the wrong type is rejected.
+* **Fee limit.** A `Fee` above 10 XRP (`"10000000"` drops) is rejected. Leave `Fee` out with `autofill: true` to let Bifrost set it.
+* **No signatures.** Do not send `TxnSignature` or `Signers`. Bifrost adds the signature itself.
+* **No `Delegate`.** Transactions sent on behalf of another account are not supported.
+
+An unsupported `TransactionType` gets the same error code with the message `Unsupported transaction`.
 
 ## Connect + Payment example
 
-```javascript title="xrpl-connect-and-pay.js"
+```javascript
 import { SignClient } from "@walletconnect/sign-client";
 
 const client = await SignClient.init({
@@ -197,7 +204,7 @@ console.log(result.tx_json.hash);
 
 ### TrustSet example
 
-```javascript title="xrpl-trustset.js"
+```javascript
 const result = await client.request({
   topic: session.topic,
   chainId: "xrpl:0",
