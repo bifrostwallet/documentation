@@ -62,7 +62,7 @@ The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the sa
 
 Cloud Build (`cloudbuild.yaml`) installs, runs `./yarn test` and syncs `build/` to the site bucket behind the load balancer.
 
-The backend bucket's response headers can be tightened to match `dist-node/security-headers.json`. The site no longer needs any script, nor `style-src-attr 'unsafe-inline'` (Docusaurus needed that for highlighted code). The current, looser policy still works.
+The backend bucket's response headers can be tightened to match `dist-node/security-headers.json`. The site needs no script and no `style-src-attr 'unsafe-inline'`. The current, looser policy still works.
 
 ## Security
 

@@ -1,6 +1,6 @@
 # Bifrost Wallet documentation
 
-Public developer docs for [docs.bifrostwallet.com](https://docs.bifrostwallet.com). Each rule here is stated once, in the section named for its topic. Pages are Markdown in `docs/`. The sidebar is `sidebars.js`. Theme CSS is `src/css/custom.css`.
+Public developer docs for [docs.bifrostwallet.com](https://docs.bifrostwallet.com). Each rule here is stated once, in the section named for its topic. Pages are Markdown in `docs/`. The menu is `NAV` in `src/site.ts`. The stylesheet is `src/styles/docs.css`, shared with docs.xrptoolkit.com.
 
 ## Build
 
@@ -8,24 +8,24 @@ Use the Node version in `.node-version`. It matches `.nvmrc` and `engines.node`.
 
 ```bash
 ./yarn install --immutable
-./yarn start
 ./yarn lint
-./yarn build
-./yarn serve
+./yarn typecheck
+./yarn test
+./yarn preview
 ```
 
-`./yarn build` runs the Docusaurus build, then `scripts/csp/postbuild.mjs`, which strips executable inline scripts for the site content security policy. `onBrokenLinks` is `throw`. Published URLs use a trailing slash.
+The site is built by the TypeScript generator in `src/`, not a framework. `./yarn build` writes plain HTML and one content-hashed stylesheet to `build/`, with no JavaScript, and writes the response headers to `dist-node/security-headers.json`. `./yarn test` builds, then checks the output. The build fails on a broken internal link or anchor, a page missing from `NAV`, a `NAV` entry without a page, or malformed front matter. Every published address stays a page or an entry in `REDIRECTS` in `src/site.ts`; `test/site.test.ts` lists them. Published URLs use a trailing slash. `src/highlight.ts` is identical to the copy in docs.xrptoolkit.com; change both together.
 
 ## Docs style
 
 Match the pages already in `docs/`.
 
-- One H1, and it is the page title. Front matter exists only on `docs/intro.md`. Register a new page in `sidebars.js`.
-- Second person, present tense, short paragraphs. Number a procedure. Compare options in a table. Unordered lists use `*`.
-- **Bold** the constraint or the preferred path. Use `:::info` or `:::warning` only for a limit a reader can miss.
-- Fence code with a language tag. JavaScript and TypeScript samples use double quotes. Set `title=` when the sample is a file. Put API names, chain ids, and fields in backticks.
+- Every page starts with front matter: `title`, `description` (one sentence, shown under the title) and, when the menu needs a shorter label, `nav`. The body has no H1. Add a new page to `NAV` in `src/site.ts`.
+- Second person, present tense, short paragraphs. Number a procedure. Compare options in a table. Unordered lists use `*`. Titles and menu labels use sentence case.
+- **Bold** the constraint or the preferred path. Use `> [!NOTE]` or `> [!WARNING]` only for a limit a reader can miss; the build refuses `:::` admonitions.
+- Fence code with a language tag: `javascript`, `typescript`, `json` or `bash`. It is highlighted at build time and shown as a caption. JavaScript and TypeScript samples use double quotes. Code blocks have no `title=`; the build refuses it. Put API names, chain ids, and fields in backticks.
 - Use a typographic apostrophe (’), an ellipsis (…), an em dash (—), and × for dimensions, as the current pages do.
-- Link other pages with a relative path. External links are `https` URLs. Close a guide with a References list when it cites specs.
+- Link other pages with an absolute path such as `/integrate/walletconnect/connect/#dapp-metadata`. External links are `https` URLs. Close a guide with a References list when it cites specs.
 - The product name is Bifrost Wallet. Prefer WalletConnect. Web3 injection is the in-app browser and is EVM only. Integrators use their own Reown project ID.
 
 ## Lint
@@ -40,7 +40,7 @@ Do not add fixture runners (`*-fixtures.sh`) or sample files (`scripts/security/
 
 Keep the pins intact. Versions in `package.json` are exact. `engines.node`, `engines.yarn`, and `packageManager` (including its sha256) stay aligned with `.node-version`, `.nvmrc`, and the Yarn binary in `.yarn/releases`. Do not hand-edit `yarn.lock`, `.yarn/cache`, `.pnp.cjs`, `.pnp.loader.mjs`, `.yarn/yarn-binary-hash.txt`, or `package-attestations.json`.
 
-Do not add dependencies. `enableScripts` stays false.
+Do not add dependencies. The generator's are `marked`, `typescript` and `@types/node`, beside `@biomejs/biome`. `enableScripts` stays false.
 
 ## GitHub Actions
 

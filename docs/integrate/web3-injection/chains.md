@@ -1,6 +1,6 @@
 ---
 title: Supported chains
-description: The EVM chains your dapp can use in Bifrost Wallet's in-app browser.
+description: The EVM chains your dapp can use in Bifrost Wallet’s in-app browser.
 ---
 
 Injected dapp browser support applies to EVM chains Bifrost ships with `dApp` support enabled. The user’s wallet must also have that network active (mainnet vs testnet mode).

@@ -1,6 +1,6 @@
 ---
 title: Consuming assets
-description: Use Bifrost Wallet's curated catalog in your own app with @bifrostwallet/assets.
+description: Use Bifrost Wallet’s curated catalog in your own app with @bifrostwallet/assets.
 ---
 
 [`@bifrostwallet/assets`](https://www.npmjs.com/package/@bifrostwallet/assets) is the curated catalog of data providers, validators, tokens, contracts, and dapps for Bifrost Wallet. Tokens, contracts, and dapps are curated by the Bifrost team.

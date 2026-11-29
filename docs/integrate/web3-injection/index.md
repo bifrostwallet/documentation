@@ -1,7 +1,7 @@
 ---
 title: Web3 injection
 nav: Overview
-description: Bifrost Wallet's in-app browser gives your dapp an injected EIP-1193 provider. Detect it, connect, sign and send.
+description: Bifrost Wallet’s in-app browser gives your dapp an injected EIP-1193 provider. Detect it, connect, sign and send.
 ---
 
 When a user opens your dapp in Bifrost Wallet’s **in-app browser**, Bifrost injects an EIP-1193 provider as `window.ethereum` and announces itself via [EIP-6963](https://eips.ethereum.org/EIPS/eip-6963).
