@@ -236,7 +236,6 @@ a {
   color: var(--color-heading);
 }
 
-/* The "aurora glass" call to action from the Bifrost Wallet site. */
 .aurora {
   display: inline-flex;
   align-items: center;
