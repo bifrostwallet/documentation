@@ -55,11 +55,13 @@ Each provider lives under `data/providers/<chain>/<identityAddress>/` with `info
 | `logoHash` | yes | SHA-256 of `logo.webp` |
 | `delegationAddress`, `signingPolicyAddress`, `submitAddress`, `submitSignaturesAddress`, `publicKey`, `validators` | no | On-chain snapshot, including validator NodeIDs. A nightly job may update these without a new signature |
 | `logoURL` | no | Relative hosting path |
-| `listed` | no | Granted by curators. Curators review listings and may delist a provider. They look at whether the provider is earning rewards (reward eligibility), whether its delegation fee and validator fees are reasonable for delegators, whether it is active and performing, and whether its listing information is accurate and up to date |
+| `listed` | no | Granted by curators (see below the table) |
 | `managementGroup` | no | Synced from that network’s PollingManagementGroup. Flare and Songbird each have their own group |
 | `domainLinked` | no | Refreshed nightly from your website’s [domain linkage](#domain-linkage) proof |
 | `dualNetwork` | no | Same brand present on both Flare and Songbird in the catalog |
 | `firstTransaction` | no | Earliest known on-chain activity. It can be used to compare how long providers have been around, for example to tell long-standing providers from newcomers |
+
+Curators grant `listed`, review listings and may delist a provider. They look at whether the provider is earning rewards (reward eligibility), whether its delegation fee and validator fees are reasonable for delegators, whether it is active and performing, and whether its listing information is accurate and up to date.
 
 Signatures use **EIP-712** (`eth_signTypedData_v4`, domain `Bifrost Assets`). The signed JSON is your listing text, `identityAddress`, `acknowledgedResponsibilities`, and `logoHash`. It excludes `logoURL`, `listed`, `managementGroup`, `domainLinked`, `dualNetwork`, `firstTransaction`, and the chain snapshot (`delegationAddress`, `signingPolicyAddress`, `submitAddress`, `submitSignaturesAddress`, `publicKey`, `validators`).
 
@@ -107,12 +109,15 @@ Accepted submissions enter the **catalog** with name, logo, and metadata. That d
 
 ### Initial listing guidelines
 
-Curator bar for new providers to receive `listed: true` is still to be determined together with the existing provider community. An initial suggestion, to be finalized, suggest the following:
+Curator bar for new providers to receive `listed: true` is still to be determined together with the existing provider community. The initial suggestion, still to be finalized:
 
-| Network | Guideline |
-| --- | --- |
-| **Flare** | Self-bond ≥ **9M FLR**; ≥ **2** validators; ≥ **20** unique P-chain stakers **and** ≥ **2M FLR** external stake; WFLR vote power ≥ **90M FLR**; prefer brands that already have a Songbird (canary) catalog entry |
-| **Songbird** | WSGB vote power ≥ **40M** |
+| Guideline | Flare | Songbird |
+| --- | --- | --- |
+| Self-bond | ≥ 9M FLR | — |
+| Validators | ≥ 2 | — |
+| External stake | ≥ 20 unique P-chain stakers and ≥ 2M FLR | — |
+| Vote power | ≥ 90M WFLR | ≥ 40M WSGB |
+| Songbird (canary) catalog entry | Preferred | — |
 
 **Grandfathering:** Providers active on Songbird or Flare, earning rewards and listed today are grandfathered; listing criteria apply only to new providers. Some listings stay unsigned until 31 December 2026 (date to be confirmed with the provider community). Providers listed before the repository went public keep `listed: true` until that date without completing domain linkage or ownership signatures. After a date finally determined together with the existing provider community, listed providers without a valid self-signature and a linked domain (`domainLinked: true`) are delisted, and relisted when the requirements are met.
 
