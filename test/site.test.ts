@@ -110,6 +110,16 @@ test("front matter is strict and the title comes from it", () => {
   assert.throws(() =>
     parseFrontMatter('---\ntitle: A\ndescription: B\n---\n```js title="a.js"\nx\n```\n', "x.md"),
   );
+  assert.throws(() =>
+    parseFrontMatter(
+      "---\ntitle: A\ndescription: B\n---\n<table><tr><td>x</td></tr></table>\n",
+      "x.md",
+    ),
+  );
+  parseFrontMatter(
+    "---\ntitle: A\ndescription: B\n---\nUse `<table>` and <https://a.b>.\n```html\n<b>x</b>\n```\n",
+    "x.md",
+  );
   const { meta } = parseFrontMatter("---\ntitle: A\nnav: B\ndescription: C\n---\nbody", "x.md");
   assert.equal(meta.nav, "B");
 });

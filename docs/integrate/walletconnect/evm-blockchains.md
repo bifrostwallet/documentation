@@ -9,11 +9,33 @@ Chains are offered according to the user’s mainnet/testnet mode. Use CAIP-2 ID
 
 ## Mainnet
 
-<table><thead><tr><th width="200">Network</th><th>CAIP-2 Chain ID</th></tr></thead><tbody><tr><td>Flare</td><td>eip155:14</td></tr><tr><td>Songbird</td><td>eip155:19</td></tr><tr><td>Ethereum</td><td>eip155:1</td></tr><tr><td>Arbitrum One</td><td>eip155:42161</td></tr><tr><td>Optimism</td><td>eip155:10</td></tr><tr><td>Base</td><td>eip155:8453</td></tr><tr><td>Polygon</td><td>eip155:137</td></tr><tr><td>BNB Smart Chain</td><td>eip155:56</td></tr><tr><td>XDC</td><td>eip155:50</td></tr><tr><td>HyperEVM</td><td>eip155:999</td></tr></tbody></table>
+| Network | CAIP-2 Chain ID |
+| --- | --- |
+| Flare | eip155:14 |
+| Songbird | eip155:19 |
+| Ethereum | eip155:1 |
+| Arbitrum One | eip155:42161 |
+| Optimism | eip155:10 |
+| Base | eip155:8453 |
+| Polygon | eip155:137 |
+| BNB Smart Chain | eip155:56 |
+| XDC | eip155:50 |
+| HyperEVM | eip155:999 |
 
 ## Testnet
 
-<table><thead><tr><th width="220">Network</th><th>CAIP-2 Chain ID</th></tr></thead><tbody><tr><td>Flare Coston2</td><td>eip155:114</td></tr><tr><td>Songbird Coston</td><td>eip155:16</td></tr><tr><td>Ethereum Sepolia</td><td>eip155:11155111</td></tr><tr><td>Arbitrum Sepolia</td><td>eip155:421614</td></tr><tr><td>Optimism Sepolia</td><td>eip155:11155420</td></tr><tr><td>Base Sepolia</td><td>eip155:84532</td></tr><tr><td>Polygon Amoy</td><td>eip155:80002</td></tr><tr><td>BNB Smart Chain testnet</td><td>eip155:97</td></tr><tr><td>XDC Apothem</td><td>eip155:51</td></tr><tr><td>HyperEVM testnet</td><td>eip155:998</td></tr></tbody></table>
+| Network | CAIP-2 Chain ID |
+| --- | --- |
+| Flare Coston2 | eip155:114 |
+| Songbird Coston | eip155:16 |
+| Ethereum Sepolia | eip155:11155111 |
+| Arbitrum Sepolia | eip155:421614 |
+| Optimism Sepolia | eip155:11155420 |
+| Base Sepolia | eip155:84532 |
+| Polygon Amoy | eip155:80002 |
+| BNB Smart Chain testnet | eip155:97 |
+| XDC Apothem | eip155:51 |
+| HyperEVM testnet | eip155:998 |
 
 ## Getting the user’s address
 

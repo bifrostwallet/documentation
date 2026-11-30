@@ -14,7 +14,7 @@ Use the Node version in `.node-version`. It matches `.nvmrc` and `engines.node`.
 ./yarn preview
 ```
 
-The site is built by the TypeScript generator in `src/`, not a framework. `./yarn build` writes plain HTML and one content-hashed stylesheet to `build/`, with no JavaScript, and writes the response headers to `dist-node/security-headers.json`. `./yarn test` builds, then checks the output. The build fails on a broken internal link or anchor, a page missing from `NAV`, a `NAV` entry without a page, or malformed front matter. Every published address stays a page or an entry in `REDIRECTS` in `src/site.ts`; `test/site.test.ts` lists them. Published URLs use a trailing slash. `src/highlight.ts` is identical to the copy in docs.xrptoolkit.com; change both together.
+The site is built by the TypeScript generator in `src/`, not a framework. `./yarn build` writes plain HTML and one content-hashed stylesheet to `build/`, with no JavaScript, and writes the response headers to `dist-node/security-headers.json`. `./yarn test` builds, then checks the output. The build fails on a broken internal link or anchor, a page missing from `NAV`, a `NAV` entry without a page, malformed front matter, or raw HTML in a page (it would show as text; use Markdown). Every published address stays a page or an entry in `REDIRECTS` in `src/site.ts`; `test/site.test.ts` lists them. Published URLs use a trailing slash. `src/highlight.ts` is identical to the copy in docs.xrptoolkit.com; change both together.
 
 ## Docs style
 

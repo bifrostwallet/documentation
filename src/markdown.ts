@@ -48,12 +48,15 @@ export function parseFrontMatter(
   }
   const nav = fields.get("nav");
   const body = source.slice(match[0].length);
-  const prose = body.replace(/^```[\s\S]*?^```/gm, "");
+  const prose = body.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, "");
   if (/^# /m.test(prose)) {
     throw new Error(`${file}: the title comes from front matter; remove the "# " heading`);
   }
   if (/^:::/m.test(prose)) {
     throw new Error(`${file}: use "> [!NOTE]" or "> [!WARNING]" instead of ":::" admonitions`);
+  }
+  if (/<!--|<\/?[a-zA-Z][a-zA-Z0-9-]*(\s[^>]*)?\/?>/.test(prose.replace(/`[^`\n]*`/g, ""))) {
+    throw new Error(`${file}: raw HTML is shown as text; use Markdown, such as a "|" table`);
   }
   if (/^```\S*[ \t]+\S/m.test(body)) {
     throw new Error(`${file}: a code block names only its language; drop titles such as title="…"`);
