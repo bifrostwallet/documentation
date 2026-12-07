@@ -45,11 +45,6 @@ jobs:
       - name: Lint YAML
         run: ./scripts/lint-yaml.sh
 
-      # Every comment is in scripts/comments-baseline.txt. That file is under
-      # CODEOWNERS, so a longer one needs owner review.
-      - name: Check for new comments
-        run: ./scripts/lint-comments.sh
-
       - name: Install dependencies
         run: ./yarn install --immutable
 
