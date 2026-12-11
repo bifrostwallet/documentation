@@ -37,7 +37,7 @@ Bifrost supports two XRPL session methods:
 | Method | Use |
 | --- | --- |
 | `xrpl_signTransaction` | Sign a transaction alone: for the connected account, or for an account whose regular key the connected account holds |
-| `xrpl_signTransactionFor` | Add the connected account’s signature to a multi-signed transaction |
+| `xrpl_signTransactionFor` | Add `tx_signer`’s signature to a multi-signed transaction. `tx_signer` is the connected account, or a signer account whose regular key the connected account holds |
 
 > [!NOTE]
 > Older Bifrost Wallet versions do not have `xrpl_signTransactionFor`. **Propose it under `optionalNamespaces`**, keep `xrpl_signTransaction` in `requiredNamespaces`, and check `session.namespaces.xrpl.methods` before you call it. A required method the wallet lacks fails the whole connection.
