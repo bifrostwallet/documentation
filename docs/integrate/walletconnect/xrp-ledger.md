@@ -37,7 +37,7 @@ Bifrost supports two XRPL session methods:
 | Method | Use |
 | --- | --- |
 | `xrpl_signTransaction` | Sign a transaction alone: for the connected account, or for an account whose regular key the connected account holds |
-| `xrpl_signTransactionFor` | Add the connected account’s signature to a multi-signed transaction |
+| `xrpl_signTransactionFor` | Add `tx_signer`’s signature to a multi-signed transaction. `tx_signer` is the connected account, or a signer account whose regular key the connected account holds |
 
 > [!NOTE]
 > Older Bifrost Wallet versions do not have `xrpl_signTransactionFor`. **Propose it under `optionalNamespaces`**, keep `xrpl_signTransaction` in `requiredNamespaces`, and check `session.namespaces.xrpl.methods` before you call it. A required method the wallet lacks fails the whole connection.
@@ -62,13 +62,13 @@ Set `submit: false` if you want a signed payload to broadcast yourself (you must
 
 ### xrpl_signTransactionFor
 
-Add one signature to a multi-signed transaction. The connected account must be on the signer list of the account in `tx_json.Account`. Bifrost Wallet signs the transaction exactly as sent, returns its own `Signers` entry, and never submits. Your dapp collects signatures from enough signers to reach the quorum, combines the entries and submits the transaction itself.
+Add one signature to a multi-signed transaction. `tx_signer` is on the signer list of the account in `tx_json.Account`. It is the connected account, or a signer account whose regular key is the connected account. Bifrost Wallet signs the transaction exactly as sent, returns its own `Signers` entry, and never submits. Your dapp collects signatures from enough signers to reach the quorum, combines the entries and submits the transaction itself.
 
 **Params**
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `tx_signer` | string | required | The connected account’s classic address. It signs as this signer. |
+| `tx_signer` | string | required | Classic address of the signer: the connected account, or a signer account whose regular key is the connected account |
 | `tx_json` | object | required | The complete transaction for the multi-signed account |
 | `autofill` | boolean | — | Must be `false`. Every signer must sign the same transaction. |
 | `submit` | boolean | — | Must be `false`. Submit once enough signers have signed. |
@@ -78,7 +78,7 @@ Add one signature to a multi-signed transaction. The connected account must be o
 * `Account` is not `tx_signer`. To sign for the connected account itself, use `xrpl_signTransaction`.
 * `SigningPubKey` is `""` or left out.
 * `Sequence` (or `TicketSequence`) and `Fee` are set. A multi-signed transaction pays a higher fee: the base fee × (1 + number of signers).
-* It is not a `Batch`.
+* It is not a `Batch`. Sign a batch with `xrpl_signTransaction`.
 
 Bifrost Wallet removes `NetworkID` before signing, so leave it out of the transaction you combine.
 
@@ -127,15 +127,37 @@ console.log(entry.Signer.Account, entry.Signer.TxnSignature);
 | NFTs | `NFTokenMint`, `NFTokenBurn`, `NFTokenModify`, `NFTokenCreateOffer`, `NFTokenAcceptOffer`, `NFTokenCancelOffer` |
 | Account | `AccountSet`, `AccountDelete`, `SetRegularKey`, `SignerListSet`, `TicketCreate`, `DelegateSet`, `LedgerStateFix` |
 | Credentials, DIDs, oracles and permissioned domains | `CredentialCreate`, `CredentialAccept`, `CredentialDelete`, `DIDSet`, `DIDDelete`, `OracleSet`, `OracleDelete`, `PermissionedDomainSet`, `PermissionedDomainDelete` |
+| Batch | `Batch` |
 
-Other transaction types are rejected, including `Batch` and the `XChain…` bridge transactions.
+Other transaction types are rejected, including the `XChain…` bridge transactions.
+
+### Batch
+
+A `Batch` applies 2 to 8 inner transactions together. Every inner transaction uses the same `Account` as the batch. Bifrost signs a batch for that one account. A batch that includes another account, or a `BatchSigners` field, is rejected.
+
+Set exactly one mode in `Flags`:
+
+| Mode | `Flags` | If an inner transaction fails |
+| --- | --- | --- |
+| `tfAllOrNothing` | `65536` | None of them is applied |
+| `tfOnlyOne` | `131072` | Only the first one that succeeds is applied |
+| `tfUntilFailure` | `262144` | They run in order until one fails |
+| `tfIndependent` | `524288` | Each one is applied on its own |
+
+`tfFullyCanonicalSig` (`2147483648`) may be set with that mode. Any other value is rejected.
+
+Each inner transaction is one of the types in the table above. A nested `Batch` is rejected. Put them in `RawTransactions` as `{ "RawTransaction": { … } }`.
+
+An inner transaction includes `tfInnerBatchTxn` (`1073741824`) in `Flags`, `Fee` `"0"` and `SigningPubKey` `""`, and has no `TxnSignature` or `Signers`. Other flags for that transaction type may be set as well. With `autofill: true`, Bifrost adds a missing flag, fee and signing key. If you set one of them, it must already be that value. With `autofill: false`, each inner transaction must already have them, and a `Sequence` (`0` when it uses a `TicketSequence`).
+
+The outer `Fee` is the fee for the whole batch. Inner transactions pay nothing. Leave the outer `Fee` out with `autofill: true` and Bifrost sets it. A fee above 10 XRP (`"10000000"` drops) is rejected.
 
 ### Transaction rules
 
-Bifrost checks `tx_json` before it shows the request to the user. A request that breaks one of these rules is rejected with error code `-32602` and is not shown:
+Bifrost checks `tx_json` before it shows the request to the user. A request that breaks one of these rules is rejected with error code `-32060` and is not shown:
 
 * **Known fields only.** `tx_json` may contain only the fields the XRP Ledger defines for its `TransactionType`, each in its standard JSON form. An unknown field, a missing required field or a value of the wrong type is rejected.
-* **Fee limit.** A `Fee` above 10 XRP (`"10000000"` drops) is rejected. Leave `Fee` out with `autofill: true` to let Bifrost set it.
+* **Fee limit.** A `Fee` above 10 XRP (`"10000000"` drops) is rejected. On a `Batch`, that limit applies to the outer fee. Leave `Fee` out with `autofill: true` to let Bifrost set it.
 * **No signatures.** Do not send `TxnSignature` or `Signers`. Bifrost adds the signature itself.
 * **No `Delegate`.** Transactions sent on behalf of another account are not supported.
 
@@ -234,6 +256,7 @@ Propose `events: []` for XRPL unless you need something specific. Do not rely on
 ## References
 
 * [XRPL transaction formats](https://xrpl.org/docs/references/protocol/transactions)
+* [XRPL Batch](https://xrpl.org/docs/references/protocol/transactions/types/batch)
 * [XRPL multi-signing](https://xrpl.org/docs/concepts/accounts/multi-signing)
 * [Reown XRPL RPC](https://docs.reown.com/advanced/multichain/rpc-reference/xrpl-rpc)
 * [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md)

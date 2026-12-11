@@ -24,7 +24,7 @@ Bifrost Wallet is a [WalletConnect](https://walletconnect.com/) **certified wall
 
 ## Guides
 
-* [Connect](/integrate/walletconnect/connect/): AppKit, QR, mobile deep links, accounts after connect, One-Click Auth
+* [Connect](/integrate/walletconnect/connect/): AppKit, QR, mobile deep links, requests and errors, accounts after connect, One-Click Auth
 * [EVM blockchains](/integrate/walletconnect/evm-blockchains/)
 * [UTXO blockchains](/integrate/walletconnect/utxo-blockchains/)
 * [XRP Ledger](/integrate/walletconnect/xrp-ledger/)

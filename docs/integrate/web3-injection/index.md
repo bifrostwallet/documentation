@@ -9,6 +9,8 @@ When a user opens your dapp in Bifrost Wallet’s **in-app browser**, Bifrost in
 > [!NOTE]
 > Injection is **EVM only**. Bitcoin, Litecoin, Dogecoin, and XRP Ledger are available through [WalletConnect](/integrate/walletconnect/), not the injected provider.
 
+With **Dapp connectivity** turned off in the wallet’s optional features, requests to the injected provider are refused with error `4900`.
+
 ## Provider identity
 
 | Property | Value |

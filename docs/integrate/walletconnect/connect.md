@@ -41,6 +41,15 @@ Bifrost rejects a session proposal or a One-Click Auth request whose `metadata.u
 * **Android:** Bifrost may redirect back to the dapp using the session redirect metadata
 * **iOS:** the user typically returns manually; Bifrost may show a confirmation toast instead of an automatic redirect
 
+## Requests and errors
+
+* Bifrost handles one request at a time.
+* Sign and transaction requests expire after 15 minutes by default.
+* When the safety scan cannot run, Bifrost refuses the new connection. The user sees "This dapp could not be checked for safety. Please try again later."
+* Changing the open account does not end a session. A sign or transaction request for another of the wallet’s accounts asks the user to switch to that account. Hiding an account disconnects the sessions approved for it.
+* Pairing accepts a `wc:` link. A wrapped link is accepted only through the `bifrostwallet:` scheme or `https://app.bifrostwallet.com`.
+* With **Dapp connectivity** turned off in the wallet’s optional features, WalletConnect does not start, so pairing does not begin. A request the wallet answers is refused with error `4900`.
+
 ## Reading accounts after connect
 
 Approved accounts are always on the session as [CAIP-10](https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-10.md) strings: `namespace:reference:address`.
