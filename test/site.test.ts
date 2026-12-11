@@ -150,3 +150,17 @@ test("highlighting keeps the code text exactly", () => {
     }
   }
 });
+
+test("provider listing pages describe signature version 2", () => {
+  const consuming = readFileSync(join(ROOT, "docs/list/consuming-assets.md"), "utf8");
+  const provider = readFileSync(join(ROOT, "docs/list/ftso-provider.md"), "utf8");
+  const rule = /`"2"` when the signature entry’s `version` is `2`, otherwise `"1"`/;
+  for (const page of [consuming, provider]) {
+    assert.match(page, rule);
+    assert.match(page, /`signedAt`/);
+    assert.match(page, /`nonce`/);
+    assert.match(page, /`sealedHash`/);
+    assert.match(page, /`getProviderListingVerification`/);
+  }
+  assert.doesNotMatch(consuming, /building the typed data themselves/);
+});

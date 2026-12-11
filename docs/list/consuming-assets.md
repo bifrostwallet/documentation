@@ -158,12 +158,14 @@ Operator signatures ship from `@bifrostwallet/assets/signatures`, so a normal im
 
 The signature is EIP-712 (`eth_signTypedData_v4`) over `ProviderListing`, self-signed by the identity address. Changing any signed field needs a new signature. `logoHash` is the SHA-256 of `logo.webp`: 64 lowercase hex characters, with no `0x` prefix. Provider `logo.webp` files keep a transparent background. A logo change changes `logoHash`, so the provider re-uploads the logo and signs the entry again through the listing form.
 
+New listings use version 2. Version 1 entries stay verifiable. The domain `version` is `"2"` when the signature entry’s `version` is `2`, otherwise `"1"`. Version 2 adds `signedAt` (the entry’s `date`, a string), `nonce` (string), and `sealedHash` (bytes32) after the version 1 fields. **Verify with `getProviderListingVerification`.** It returns the typed data for that entry.
+
 **Domain**
 
 | Field | Value |
 | --- | --- |
 | `name` | `"Bifrost Assets"` |
-| `version` | `"1"` |
+| `version` | `"2"` when the signature entry’s `version` is `2`, otherwise `"1"` |
 | `chainId` | The id in `eip155-<id>`. Flare is 14. Songbird is 19. |
 | `salt` | `EIP712_DOMAIN_SALT`, the precomputed `keccak256` of the UTF-8 string `https://bifrostwallet.com` |
 
@@ -182,7 +184,7 @@ await verifyTypedData(entry); // true
 
 `getProviderSignatures(chainId, identityAddress)`, also from `@bifrostwallet/assets/signatures`, returns that identity's signature record, or `null` when this version has none.
 
-`EIP712_DOMAIN_SALT`, `PROVIDER_LISTING_TYPES`, `PROVIDER_LISTING_PRIMARY_TYPE`, and `providerListingTypedData({ message, chain })` are exported from `@bifrostwallet/assets` for anyone building the typed data themselves.
+`providerListingTypedData` and `PROVIDER_LISTING_TYPES`, exported from `@bifrostwallet/assets`, build version 1 typed data only.
 
 ## jsDelivr `all.json` (legacy)
 

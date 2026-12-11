@@ -63,7 +63,9 @@ Each provider lives under `data/providers/<chain>/<identityAddress>/` with `info
 
 Curators grant `listed`, review listings and may delist a provider. They look at whether the provider is earning rewards (reward eligibility), whether its delegation fee and validator fees are reasonable for delegators, whether it is active and performing, and whether its listing information is accurate and up to date.
 
-Signatures use **EIP-712** (`eth_signTypedData_v4`, domain `Bifrost Assets`). The signed JSON is your listing text, `identityAddress`, `acknowledgedResponsibilities`, and `logoHash`. It excludes `logoURL`, `listed`, `managementGroup`, `domainLinked`, `dualNetwork`, `firstTransaction`, and the chain snapshot (`delegationAddress`, `signingPolicyAddress`, `submitAddress`, `submitSignaturesAddress`, `publicKey`, `validators`).
+Signatures use **EIP-712** (`eth_signTypedData_v4`, domain `Bifrost Assets`). The domain `version` is `"2"` when the signature entry’s `version` is `2`, otherwise `"1"`. The signed fields are your listing text, `identityAddress`, `acknowledgedResponsibilities`, and `logoHash`. Version 2 also signs `signedAt` (the entry’s `date`), `nonce`, and `sealedHash`. The signature excludes `logoURL`, `listed`, `managementGroup`, `domainLinked`, `dualNetwork`, `firstTransaction`, and the chain snapshot (`delegationAddress`, `signingPolicyAddress`, `submitAddress`, `submitSignaturesAddress`, `publicKey`, `validators`).
+
+Verify a listing with `getProviderListingVerification`. See [Provider verification](/list/consuming-assets/#provider-verification).
 
 Changing a signed field needs a new self-signature. A logo change changes `logoHash`, so re-upload the logo and sign the entry again through the listing form.
 
