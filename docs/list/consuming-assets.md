@@ -184,7 +184,7 @@ await verifyTypedData(entry); // true
 
 `getProviderSignatures(chainId, identityAddress)`, also from `@bifrostwallet/assets/signatures`, returns that identity's signature record, or `null` when this version has none.
 
-`providerListingTypedData` and `PROVIDER_LISTING_TYPES`, exported from `@bifrostwallet/assets`, build version 1 typed data only.
+`EIP712_DOMAIN_SALT` and `PROVIDER_LISTING_PRIMARY_TYPE` are exported from `@bifrostwallet/assets` and are the same for both versions. `providerListingTypedData` and `PROVIDER_LISTING_TYPES`, also from that package, build version 1 typed data only.
 
 ## jsDelivr `all.json` (legacy)
 

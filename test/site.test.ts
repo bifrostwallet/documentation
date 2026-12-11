@@ -162,5 +162,9 @@ test("provider listing pages describe signature version 2", () => {
     assert.match(page, /`sealedHash`/);
     assert.match(page, /`getProviderListingVerification`/);
   }
+  assert.match(
+    consuming,
+    /`EIP712_DOMAIN_SALT` and `PROVIDER_LISTING_PRIMARY_TYPE` are exported from `@bifrostwallet\/assets`/,
+  );
   assert.doesNotMatch(consuming, /building the typed data themselves/);
 });
