@@ -43,7 +43,7 @@ The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the sa
 
 ## Requirements
 
-- Node **24.22.3** (see `.node-version`)
+- Node **24.24.0** (see `.node-version`)
 - Yarn **4.18.1** via the committed `./yarn` launcher (do **not** use Corepack or a global Yarn)
 
 ## Commands
