@@ -72,6 +72,8 @@ Sign a PSBT supplied by the dapp.
 
 Only `SIGHASH_ALL` is supported. Leave `sighashTypes` out, or send `[1]`. A request with any other value is rejected with error code `-32602` and the message `Only SIGHASH_ALL (1) is supported`.
 
+A fee rate in the PSBT is kept as a Custom fee. Bifrost refuses it when it is above 10× the wallet’s Fast rate.
+
 ### signMessage
 
 Sign a message with ECDSA.

@@ -69,11 +69,14 @@ Supported for WalletConnect session requests:
 | `eth_signTypedData_v3` | EIP-712 v3 |
 | `eth_signTypedData_v4` | EIP-712 v4 |
 | `personal_sign` | Message signing |
+| `wallet_getPermissions` | `eth_accounts` |
 | `wallet_requestPermissions` | `eth_accounts` |
 | `wallet_watchAsset` | Track ERC-20 |
 | `wallet_scanQRCode` | Device QR scanner |
 
 `wallet_switchEthereumChain` / `wallet_addEthereumChain` may appear in wallet metadata; treat session `chainId` on each request as the source of truth for which chain the call targets.
+
+A `gasPrice` or `maxFeePerGas` from the dapp is kept and shown as a Custom fee. Bifrost refuses it when it is above 10× the wallet’s Fast level.
 
 ### Request chain
 
