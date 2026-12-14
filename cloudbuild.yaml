@@ -22,7 +22,7 @@ steps:
     entrypoint: bash
     # Builds build/, then checks it (links, published addresses, no scripts) before upload.
     args: ['-c', './yarn test']
-  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:latest@sha256:aa2b2728a6f3eaf1d6d37409133fde8220b28460282f6983e3055b1b2c792228'
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:595.0.0@sha256:f2276a9305b41f79068662663acb222d9ab0bd8af081059dfccf3e6700b9b868'
     entrypoint: bash
     args:
       - '-c'
