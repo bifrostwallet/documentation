@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildSite, pathFor } from "../src/build.js";
-import { contentSecurityPolicy } from "../src/headers.js";
+import { CACHE_RULES, cacheRuleFor } from "../src/cache.js";
+import { contentSecurityPolicy, SPECULATION_RULES_FILE, securityHeaders } from "../src/headers.js";
 import { highlight } from "../src/highlight.js";
 import { parseFrontMatter, renderMarkdown } from "../src/markdown.js";
 import { NAV, REDIRECTS } from "../src/site.js";
@@ -167,4 +169,80 @@ test("provider listing pages describe signature version 2", () => {
     /`EIP712_DOMAIN_SALT` and `PROVIDER_LISTING_PRIMARY_TYPE` are exported from `@bifrostwallet\/assets`/,
   );
   assert.doesNotMatch(consuming, /building the typed data themselves/);
+});
+
+const SYSTEM_FONT_CHARACTERS = new Set(["≥"]);
+
+function htmlFiles(): string[] {
+  return readdirSync(OUT, { recursive: true, encoding: "utf8" }).filter((file) =>
+    file.endsWith(".html"),
+  );
+}
+
+function shownText(page: string): string {
+  return page
+    .replace(/<head>[\s\S]*?<\/head>/, "")
+    .replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&[a-z]+;/g, " ");
+}
+
+test("Inter covers every character the pages show in it", () => {
+  const coverage: { file: string; sha256: string; codePoints: number[] } = JSON.parse(
+    readFileSync(join(ROOT, "test", "inter-coverage.json"), "utf8"),
+  );
+  const font = readFileSync(join(OUT, coverage.file));
+  assert.equal(createHash("sha256").update(font).digest("hex"), coverage.sha256);
+  const covered = new Set(coverage.codePoints);
+  const missing = new Map<string, string>();
+  for (const file of htmlFiles()) {
+    for (const character of shownText(readFileSync(join(OUT, file), "utf8"))) {
+      const point = character.codePointAt(0) ?? 0;
+      if (point > 0x20 && !covered.has(point) && !SYSTEM_FONT_CHARACTERS.has(character)) {
+        missing.set(character, file);
+      }
+    }
+  }
+  assert.deepEqual([...missing], [], "characters Inter lacks: use another, or a new font build");
+});
+
+test("every built file has one cache rule and the plan uploads pages last", () => {
+  const plan = readFileSync(join(ROOT, "dist-node", "upload-plan.tsv"), "utf8")
+    .trimEnd()
+    .split("\n")
+    .map((line) => line.split("\t"));
+  const files = readdirSync(OUT, { recursive: true, withFileTypes: true }).filter((entry) =>
+    entry.isFile(),
+  );
+  assert.equal(plan.length, files.length);
+  assert.equal(new Set(plan.map(([file]) => file)).size, plan.length);
+  const cacheOf = new Map(plan.map(([file, cacheControl]) => [file, cacheControl]));
+  assert.equal(cacheOf.get(result.stylesheet.slice(1)), "public, max-age=31536000, immutable");
+  assert.equal(cacheOf.get("index.html"), "public, max-age=0, s-maxage=86400, must-revalidate");
+  assert.equal(cacheOf.get("404.html"), "public, max-age=60");
+  assert.equal(cacheOf.get("img/logo.svg"), "public, max-age=604800");
+  assert.notEqual(cacheRuleFor("assets/logo.svg"), CACHE_RULES[0]);
+  const firstPage = plan.findIndex(([file]) => file?.endsWith(".html"));
+  assert.ok(plan.slice(firstPage).every(([file]) => file?.endsWith(".html")));
+  assert.ok(plan.slice(0, firstPage).some(([file]) => file?.startsWith("assets/")));
+  assert.deepEqual(
+    plan.find(([file]) => file === SPECULATION_RULES_FILE)?.[2],
+    "application/speculationrules+json",
+  );
+});
+
+test("pages are fetched ahead by the speculation rules the headers name", () => {
+  const rules = JSON.parse(readFileSync(join(OUT, SPECULATION_RULES_FILE), "utf8"));
+  assert.equal(rules.prefetch[0].eagerness, "moderate");
+  assert.equal(rules.prerender[0].eagerness, "conservative");
+  assert.equal(securityHeaders()["Speculation-Rules"], `"/${SPECULATION_RULES_FILE}"`);
+});
+
+test("HTTPS-only headers stay off the local preview", () => {
+  assert.match(contentSecurityPolicy(), /upgrade-insecure-requests$/);
+  assert.doesNotMatch(contentSecurityPolicy(false), /upgrade-insecure-requests/);
+  assert.ok("Strict-Transport-Security" in securityHeaders());
+  assert.ok(!("Strict-Transport-Security" in securityHeaders(false)));
+  assert.match(securityHeaders()["Permissions-Policy"] ?? "", /^accelerometer=\(\), /);
 });

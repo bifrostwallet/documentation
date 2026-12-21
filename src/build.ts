@@ -9,7 +9,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
-import { securityHeaders } from "./headers.js";
+import { CONTENT_HASHED, uploadPlan } from "./cache.js";
+import { SPECULATION_RULES_FILE, securityHeaders, speculationRules } from "./headers.js";
 import { type PageInfo, renderNotFound, renderPage, renderRedirect } from "./layout.js";
 import { parseFrontMatter, type RenderedPage, renderMarkdown } from "./markdown.js";
 import { NAV, REDIRECTS, SITE_URL } from "./site.js";
@@ -157,9 +158,27 @@ export function buildSite(root: string): BuildResult {
     join(outDir, "robots.txt"),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
   );
-  write(
-    join(root, "dist-node", "security-headers.json"),
-    `${JSON.stringify(securityHeaders(), null, 2)}\n`,
-  );
+  write(join(outDir, SPECULATION_RULES_FILE), speculationRules());
+  writeDeployFiles(join(root, "dist-node"), outDir);
   return { pages, stylesheet };
+}
+
+function builtFiles(outDir: string): string[] {
+  return readdirSync(outDir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(outDir, join(entry.parentPath, entry.name)).split(sep).join("/"))
+    .sort();
+}
+
+function writeDeployFiles(dir: string, outDir: string): void {
+  const headers = securityHeaders();
+  write(join(dir, "security-headers.json"), `${JSON.stringify(headers, null, 2)}\n`);
+  write(
+    join(dir, "response-headers.txt"),
+    Object.entries(headers)
+      .map(([name, value]) => `${name}: ${value}\n`)
+      .join(""),
+  );
+  write(join(dir, "upload-plan.tsv"), uploadPlan(builtFiles(outDir)));
+  write(join(dir, "kept-on-deploy.txt"), `${CONTENT_HASHED.source}\n`);
 }

@@ -1,6 +1,9 @@
-# Bucket names are NOT stored in this repo. Set them on the Cloud Build trigger:
-#   _LOGS_BUCKET   e.g. gs://…-build-logs
-#   _DEPLOY_BUCKET e.g. gs://docs.…
+# Bucket and load balancer names are NOT stored in this repo. Set them on the
+# Cloud Build trigger:
+#   _LOGS_BUCKET    e.g. gs://…-build-logs
+#   _DEPLOY_BUCKET  e.g. gs://docs.…
+#   _BACKEND_BUCKET the load balancer's backend bucket for the site bucket
+#   _URL_MAP        the load balancer's URL map
 #
 # Logging: use logsBucket (GCS) only. Do NOT set options.logging: CLOUD_LOGGING_ONLY —
 # Cloud Build rejects that combination with logs_bucket.
@@ -14,6 +17,9 @@ substitutions:
   # Placeholders only — real values come from the trigger (or `gcloud builds submit --substitutions=…`).
   _LOGS_BUCKET: ''
   _DEPLOY_BUCKET: ''
+  _BACKEND_BUCKET: ''
+  _URL_MAP: ''
+  _SITE_HOST: 'docs.bifrostwallet.com'
 steps:
   - name: node:24.24.0@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
     entrypoint: bash
@@ -22,8 +28,11 @@ steps:
     entrypoint: bash
     # Builds build/, then checks it (links, published addresses, no scripts) before upload.
     args: ['-c', './yarn test']
-  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:595.0.0-slim@sha256:ba84c32b9308df4227cb71f5d26f6a06b3a6c12deace6595cf5b87fbac9739f0'
-    entrypoint: bash
-    args:
-      - '-c'
-      - 'gsutil -m rsync -r -d -c /workspace/build "${_DEPLOY_BUCKET}"'
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:596.0.0-slim-20261217@sha256:99ef35c03723c40929e216488ec5476eec2255c1e91e41a965f2136f7f31b1c7
+    entrypoint: sh
+    env:
+      - 'DEPLOY_BUCKET=${_DEPLOY_BUCKET}'
+      - 'BACKEND_BUCKET=${_BACKEND_BUCKET}'
+      - 'URL_MAP=${_URL_MAP}'
+      - 'SITE_HOST=${_SITE_HOST}'
+    args: ['./scripts/deploy-gcs.sh']

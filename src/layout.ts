@@ -108,7 +108,7 @@ function head(
 <meta property="og:type" content="website">
 <meta property="og:image" content="${SITE_URL}/img/logo.svg">
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter/inter-latin-normal-400-700-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${stylesheet}">
 ${extra}</head>`;
 }
