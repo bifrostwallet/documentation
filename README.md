@@ -39,7 +39,7 @@ Text starts here. The title comes from front matter, so there is no "# " heading
 
 ## Design
 
-The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the same stylesheet as docs.xrptoolkit.com: `src/styles/docs.css`. Inter is self-hosted from `static/fonts/`. The stylesheet is named after its content (`/assets/docs.<hash>.css`), so it can be cached for a year.
+The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the same stylesheet as docs.xrptoolkit.com: `src/styles/docs.css`. Inter is self-hosted from `static/fonts/inter/`. The stylesheet is named after its content (`/assets/docs.<hash>.css`), so it can be cached for a year.
 
 ## Requirements
 
@@ -51,8 +51,8 @@ The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the sa
 | Command | What it does |
 | --- | --- |
 | `./yarn install --immutable` | Install exactly what `yarn.lock` pins |
-| `./yarn build` | Build the site into `build/`, and the response headers into `dist-node/security-headers.json` |
-| `./yarn preview` | Build, then serve `build/` on http://localhost:4173 with the production security headers |
+| `./yarn build` | Build the site into `build/`, and the deploy files (response headers, upload plan) into `dist-node/` |
+| `./yarn preview` | Build, then serve `build/` on http://localhost:4173 with the production headers and cache rules |
 | `./yarn test` | Build, then check it: every published address, no scripts or inline styles, highlighting, Markdown |
 | `./yarn typecheck` | Typecheck |
 | `./yarn lint` / `./yarn lint:fix` | Biome |
@@ -60,9 +60,18 @@ The Bifrost Wallet design language (bifrostwallet.com-v3, ADR 0010), from the sa
 
 ## Hosting
 
-Cloud Build (`cloudbuild.yaml`) installs, runs `./yarn test` and syncs `build/` to the site bucket behind the load balancer.
+Cloud Build (`cloudbuild.yaml`) installs, runs `./yarn test` and runs `scripts/deploy-gcs.sh`, the same deploy as bifrostwallet.com-v3:
 
-The backend bucket's response headers can be tightened to match `dist-node/security-headers.json`. The site needs no script and no `style-src-attr 'unsafe-inline'`. The current, looser policy still works.
+- **Upload order.** The content-hashed stylesheet goes first and pages go last, so a page never points at a file that is not there yet. Files the build no longer has are removed afterwards, except old hashed stylesheets, which pages still in a cache may use.
+- **Cache-Control per file**, from `src/cache.ts` and written to `dist-node/upload-plan.tsv`: a year and `immutable` for `/assets/docs.<hash>.css`, `max-age=0, s-maxage=86400, must-revalidate` for pages, 60 seconds for the not-found page, five minutes for `sitemap.xml`, `robots.txt` and `speculation-rules.json`, and a week for fonts and images. A file whose bytes did not change keeps its upload but gets its metadata corrected.
+- **Backend bucket.** Every deploy sets the response headers from `dist-node/response-headers.txt`, Cloud CDN with `USE_ORIGIN_HEADERS`, and automatic compression, then clears only this host's CDN cache. The URL map is shared (`towo-io`), so the deploy never edits it.
+- **Fetching ahead.** The `Speculation-Rules` header names `/speculation-rules.json`: same-site links are prefetched on hover and prerendered on press.
+
+Set `_DEPLOY_BUCKET`, `_BACKEND_BUCKET`, `_URL_MAP` and `_LOGS_BUCKET` on the trigger. Its service account needs to write the bucket, update the backend bucket and invalidate the URL map's cache.
+
+### Font
+
+`static/fonts/inter/inter-latin-normal-400-700-variable.woff2` is bifrostwallet.com-v3's English-only Inter, weights 400–700, byte for byte. `./yarn test` fails when a page shows a character the file lacks (`test/inter-coverage.json`, copied from v3's `tools/fonts/coverage.json`). Use another character, or rebuild the font in v3 and copy both files. `≥` is drawn by the system font, as it was before.
 
 ## Security
 

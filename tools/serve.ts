@@ -1,6 +1,7 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, relative, sep } from "node:path";
+import { cacheRuleFor, contentTypeFor } from "../src/cache.js";
 import { securityHeaders } from "../src/headers.js";
 
 const ROOT = join(process.cwd(), "build");
@@ -16,6 +17,7 @@ const TYPES: Readonly<Record<string, string>> = {
   ".woff2": "font/woff2",
   ".xml": "application/xml",
   ".txt": "text/plain; charset=utf-8",
+  ".json": "application/json",
 };
 
 createServer((request, response) => {
@@ -38,9 +40,11 @@ createServer((request, response) => {
     file = join(ROOT, "404.html");
     status = 404;
   }
+  const name = relative(ROOT, file).split(sep).join("/");
   response.writeHead(status, {
-    ...securityHeaders(),
-    "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
+    ...securityHeaders(false),
+    "Cache-Control": cacheRuleFor(name).cacheControl,
+    "Content-Type": contentTypeFor(name) || (TYPES[extname(file)] ?? "application/octet-stream"),
   });
   createReadStream(file).pipe(response);
 }).listen(PORT, () => {
