@@ -109,6 +109,15 @@ Accepted submissions enter the **catalog** with name, logo, and metadata. That d
 * Trustworthy / Resilient / Independent bar (signed `acknowledgedResponsibilities`)
 * **Available** participation: actively submitting and earning FSP rewards with healthy uptime; running FDC, FSP, feed provider, validators, and an RPC node; enough self-bond, vote power, and stake
 
+### Node upgrades and incidents
+
+Every listed provider, including grandfathered ones, keeps its node software up to date and has **72 hours** to:
+
+* Install a required node upgrade, or a release that fixes a network issue, counted from its release. If the upgrade activates sooner, install it before then
+* Restore an offline validator, or a data provider that has stopped submitting
+
+Keep your contact details on file current, and reply when curators contact you about an incident. Curators may delist a provider that misses these deadlines or has repeated downtime. It can be listed again once it is upgraded and healthy.
+
 ### Initial listing guidelines
 
 Curator bar for new providers to receive `listed: true` is still to be determined together with the existing provider community. The initial suggestion, still to be finalized:
@@ -121,7 +130,7 @@ Curator bar for new providers to receive `listed: true` is still to be determine
 | Vote power | ≥ 90M WFLR | ≥ 40M WSGB |
 | Songbird (canary) catalog entry | Preferred | — |
 
-**Grandfathering:** Providers active on Songbird or Flare, earning rewards and listed today are grandfathered; listing criteria apply only to new providers. Some listings stay unsigned until 31 December 2026 (date to be confirmed with the provider community). Providers listed before the repository went public keep `listed: true` until that date without completing domain linkage or ownership signatures. After a date finally determined together with the existing provider community, listed providers without a valid self-signature and a linked domain (`domainLinked: true`) are delisted, and relisted when the requirements are met.
+**Grandfathering:** Providers active on Songbird or Flare, earning rewards and listed today are grandfathered; the initial listing guidelines apply only to new providers. [Node upgrades and incidents](#node-upgrades-and-incidents) applies to every listed provider. Some listings stay unsigned until 31 December 2026 (date to be confirmed with the provider community). Providers listed before the repository went public keep `listed: true` until that date without completing domain linkage or ownership signatures. After a date finally determined together with the existing provider community, listed providers without a valid self-signature and a linked domain (`domainLinked: true`) are delisted, and relisted when the requirements are met.
 
 ### Guidance for apps that consume provider data
 
