@@ -127,8 +127,10 @@ Curator bar for new providers to receive `listed: true` is still to be determine
 | Self-bond | ≥ 9M FLR | — |
 | Validators | ≥ 2 | — |
 | External stake | ≥ 20 unique P-chain stakers and ≥ 2M FLR | — |
-| Vote power | ≥ 90M WFLR | ≥ 40M WSGB |
+| Total size | ≥ 100M FLR, WFLR vote power and P-chain stake combined | ≥ 40M WSGB vote power |
 | Songbird (canary) catalog entry | Preferred | — |
+
+Self-bond counts toward the Flare total. A provider that meets these guidelines is eligible for review.
 
 **Grandfathering:** Providers active on Songbird or Flare, earning rewards and listed today are grandfathered; the initial listing guidelines apply only to new providers. [Node upgrades and incidents](#node-upgrades-and-incidents) applies to every listed provider. Some listings stay unsigned until 31 December 2026 (date to be confirmed with the provider community). Providers listed before the repository went public keep `listed: true` until that date without completing domain linkage or ownership signatures. After a date finally determined together with the existing provider community, listed providers without a valid self-signature and a linked domain (`domainLinked: true`) are delisted, and relisted when the requirements are met.
 
