@@ -18,6 +18,11 @@ set -eu
 SOURCE="${SOURCE:-build}"
 DEPLOY_FILES="${DEPLOY_FILES:-dist-node}"
 PLAN="$DEPLOY_FILES/upload-plan.tsv"
+PYTHON="${PYTHON:-$(command -v python3 || gcloud info --format='value(basic.python_location)')}"
+if [ ! -x "$PYTHON" ]; then
+  echo "No Python found on PATH or through gcloud info." >&2
+  exit 1
+fi
 
 for file in "$PLAN" "$DEPLOY_FILES/response-headers.txt" "$DEPLOY_FILES/kept-on-deploy.txt"; do
   if [ ! -f "$file" ]; then
@@ -56,7 +61,7 @@ while [ "$n" -le "$group" ]; do
 done
 
 gcloud storage objects list "$DEPLOY_BUCKET/**" --raw --format=json > "$stage/objects.json"
-python3 -I - "$PLAN" "$DEPLOY_FILES/kept-on-deploy.txt" "$stage/objects.json" "$DEPLOY_BUCKET" "$stage" <<'PY'
+"$PYTHON" -I - "$PLAN" "$DEPLOY_FILES/kept-on-deploy.txt" "$stage/objects.json" "$DEPLOY_BUCKET" "$stage" <<'PY'
 import json, re, sys
 plan_path, kept_path, objects_path, bucket, stage = sys.argv[1:6]
 plan = {}
