@@ -240,18 +240,17 @@ a {
   height: 32px;
 }
 
+/* The same pill as "Assets" on bifrostwallet.com/list/. */
 .docs-tag {
   padding: 4px 10px;
+  border: 1px solid #1e1c33;
   border-radius: var(--radius-pill);
-  background: var(--color-glass);
-  box-shadow:
-    inset 0 0 0 1px rgb(183 198 255 / 14%),
-    inset 0 1px 0 rgb(255 255 255 / 8%);
-  color: var(--color-label);
+  background: rgb(26 24 42 / 55%);
+  color: #6a77a4;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.3px;
 }
 
 .header-tools {
@@ -337,6 +336,259 @@ a {
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* From 1024px up the button opens the QR popup; below that it is a link that picks the store, as on the website. */
+.get-app-open {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.get-app-link {
+  display: none;
+}
+
+/* The website's download popup (qr-button.scss). It is an HTML popover, so it needs no script. */
+.get-app {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0;
+  transition:
+    opacity 180ms ease-in,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+.get-app:popover-open {
+  display: grid;
+  opacity: 1;
+  animation: get-app-in 320ms var(--ease) both;
+}
+
+body:has(.get-app:popover-open) {
+  overflow: hidden;
+}
+
+.get-app-backdrop {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgb(54 83 214 / 16%), transparent 70%),
+    rgb(3 2 20 / 80%);
+  cursor: default;
+}
+
+.get-app-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 352px;
+  padding: 36px 28px 24px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(72 116 246 / 22%), transparent 60%) padding-box,
+    linear-gradient(180deg, #121233 0%, #0a0a1e 100%) padding-box,
+    linear-gradient(
+      180deg,
+      rgb(167 186 255 / 42%),
+      rgb(167 186 255 / 6%) 45%,
+      rgb(72 116 246 / 28%)
+    )
+    border-box;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 6%) inset,
+    0 40px 80px -24px rgb(0 0 0 / 70%),
+    0 0 0 1px rgb(3 2 20 / 60%),
+    0 30px 90px -30px rgb(72 116 246 / 55%);
+  text-align: center;
+  transform: translateY(6px) scale(0.985);
+  transition: transform 180ms ease-in;
+}
+
+.get-app:popover-open .get-app-dialog {
+  transform: none;
+  animation: get-app-dialog-in 420ms var(--ease);
+}
+
+.get-app-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgb(167 186 255 / 12%);
+  border-radius: 50%;
+  background: rgb(226 232 255 / 4%);
+  color: #8f95a5;
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.get-app-close:hover {
+  border-color: rgb(167 186 255 / 24%);
+  background: rgb(226 232 255 / 9%);
+  color: var(--color-text);
+}
+
+.get-app-close svg,
+.get-app-corner {
+  fill: none;
+  stroke: currentColor;
+}
+
+.get-app-close svg {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.get-app-icon {
+  border-radius: 7px;
+  box-shadow: 0 12px 28px -10px rgb(54 83 214 / 90%);
+}
+
+.get-app-title {
+  margin: 18px 0 0;
+  color: #f3f6ff;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+}
+
+.get-app-text {
+  max-width: 252px;
+  margin: 8px 0 0;
+  color: #8f95a5;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.get-app-frame {
+  position: relative;
+  margin-top: 26px;
+  padding: 14px;
+}
+
+.get-app-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
+}
+
+.get-app-corner-left-top {
+  top: 0;
+  left: 0;
+}
+
+.get-app-corner-right-top {
+  top: 0;
+  right: 0;
+  transform: rotate(90deg);
+}
+
+.get-app-corner-left-bottom {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.get-app-corner-right-bottom {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.get-app-tile {
+  padding: 10px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 18px 40px -18px rgb(72 116 246 / 80%);
+}
+
+.get-app-tile img {
+  display: block;
+}
+
+.get-app-stores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin: 26px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(167 186 255 / 10%);
+  list-style: none;
+}
+
+.get-app-store {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 9px;
+  border: 1px solid rgb(167 186 255 / 10%);
+  border-radius: 6px;
+  background: rgb(226 232 255 / 3%);
+  color: #c9d3f5;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.get-app-store:hover {
+  border-color: rgb(167 186 255 / 24%);
+  background: rgb(226 232 255 / 7%);
+  color: #f3f6ff;
+}
+
+.get-app-store svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes get-app-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes get-app-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
 }
 
 /* Two columns: the docs index and the page. */
@@ -946,6 +1198,14 @@ a {
     display: none;
   }
 
+  .aurora.get-app-open {
+    display: none;
+  }
+
+  .aurora.get-app-link {
+    display: inline-flex;
+  }
+
   .footer-inner {
     padding: 64px 32px 36px;
   }
@@ -1015,15 +1275,20 @@ a {
   }
 }
 
+@media (max-width: 720px) {
+  .docs-tag {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
-  .docs-tag,
   .header-link {
     display: none;
   }
 }
 
 @media (max-width: 359px) {
-  .aurora-small {
+  .aurora-small.get-app-link {
     display: none;
   }
 }

@@ -1,3 +1,4 @@
+import { getAppButton, getAppDialog } from "./get-app.js";
 import { escapeHtml } from "./html.js";
 import type { FrontMatter } from "./markdown.js";
 import {
@@ -64,11 +65,6 @@ function external(href: string, label: string): string {
   return `<li><a href="${escapeHtml(href)}" target="_blank" rel="noopener">${label}</a></li>`;
 }
 
-function arrow(): string {
-  const size = 16;
-  return `<span class="aurora-go" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>`;
-}
-
 function legalLinks(): string {
   return LEGAL_LINKS.map(
     ({ href, text }) =>
@@ -88,7 +84,7 @@ function footer(): string {
 <div class="footer-top">
 <div><p class="statement">Bifrost Wallet<span class="statement-soft">for developers.</span></p>
 <p class="pitch">Connect your dapp with WalletConnect or in the in-app browser, and list your assets in the wallet.</p>
-<a class="aurora" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet${arrow()}</a></div>
+${getAppButton("large")}</div>
 <nav aria-label="Footer" class="footer-index">
 <div class="footer-column"><p class="footer-title">Developers</p><ul>
 <li><a href="/integrate/walletconnect/">WalletConnect</a></li>
@@ -140,7 +136,7 @@ function header(): string {
 <a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" alt="Bifrost Wallet" width="168" height="32"><span class="docs-tag">Docs</span></a>
 <div class="header-tools">
 <a class="header-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">Support</a>
-<a class="aurora aurora-small" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet${arrow()}</a>
+${getAppButton("small")}
 </div>
 </header>`;
 }
@@ -160,6 +156,7 @@ ${main}
 </div>
 ${footer()}
 </div>
+${getAppDialog()}
 </body>
 </html>
 `;

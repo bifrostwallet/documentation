@@ -6,6 +6,7 @@ export interface NavGroup {
 export const SITE_URL = "https://docs.bifrostwallet.com";
 export const SITE_NAME = "Bifrost Wallet Docs";
 export const WEBSITE_URL = "https://bifrostwallet.com";
+export const GET_APP_URL = `${WEBSITE_URL}/detect/`;
 export const SUPPORT_URL = "https://support.bifrostwallet.com";
 export const GITHUB_URL = "https://github.com/bifrostwallet";
 export const APP_STORE_URL = "https://apps.apple.com/app/bifrost-wallet/id1577198351";

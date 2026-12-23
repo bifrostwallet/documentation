@@ -8,7 +8,7 @@ import { CACHE_RULES, cacheRuleFor } from "../src/cache.js";
 import { contentSecurityPolicy, SPECULATION_RULES_FILE, securityHeaders } from "../src/headers.js";
 import { highlight } from "../src/highlight.js";
 import { parseFrontMatter, renderMarkdown } from "../src/markdown.js";
-import { LEGAL_LINKS, NAV, REDIRECTS, SOCIAL_LINKS } from "../src/site.js";
+import { GET_APP_URL, LEGAL_LINKS, NAV, REDIRECTS, SOCIAL_LINKS } from "../src/site.js";
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, "build");
@@ -69,6 +69,15 @@ test("every page links the legal pages and the social accounts in its footer", (
     for (const { href } of [...LEGAL_LINKS, ...SOCIAL_LINKS]) {
       assert.ok(footer.includes(`href="${href}"`), `${path} footer lacks ${href}`);
     }
+  }
+});
+
+test("every page opens the download popup from its buttons", () => {
+  for (const path of result.pages.keys()) {
+    const page = readFileSync(join(OUT, path, "index.html"), "utf8");
+    assert.equal(page.match(/<div id="get-app" class="get-app" popover="auto">/g)?.length, 1);
+    assert.equal(page.match(/get-app-open" popovertarget="get-app"/g)?.length, 2);
+    assert.equal(page.match(new RegExp(`get-app-link" href="${GET_APP_URL}"`, "g"))?.length, 2);
   }
 });
 
