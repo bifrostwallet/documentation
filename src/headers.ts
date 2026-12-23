@@ -68,7 +68,7 @@ export function securityHeaders(https = true): Record<string, string> {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Cross-Origin-Opener-Policy": "same-origin",
-    "Cross-Origin-Resource-Policy": "cross-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
     "X-Permitted-Cross-Domain-Policies": "none",
     "Permissions-Policy": DENIED_FEATURES.map((feature) => `${feature}=()`).join(", "),
     "Speculation-Rules": `"/${SPECULATION_RULES_FILE}"`,
