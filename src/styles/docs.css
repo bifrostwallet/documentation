@@ -904,6 +904,11 @@ body:has(.get-app:popover-open) {
   padding-left: 12px;
 }
 
+/* A method or field name is never split; on a narrow screen the table scrolls sideways instead. */
+.prose td code {
+  white-space: nowrap;
+}
+
 .prose tbody td:last-child {
   border-radius: 0 12px 12px 0;
 }
