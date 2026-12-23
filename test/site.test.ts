@@ -90,9 +90,29 @@ test("the policy allows no scripts, no inline styles and no connections", () => 
   assert.doesNotMatch(policy, /unsafe-inline/);
 });
 
+test("every stylesheet tag carries the hash of the built file", () => {
+  let checked = 0;
+  for (const file of readdirSync(OUT, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".html")) {
+      continue;
+    }
+    for (const [tag] of readFileSync(join(OUT, file), "utf8").matchAll(
+      /<link rel="stylesheet"[^>]*>/g,
+    )) {
+      const href = /href="([^"]+)"/.exec(tag)?.[1] ?? "";
+      const digest = createHash("sha256")
+        .update(readFileSync(join(OUT, href)))
+        .digest("base64");
+      assert.ok(tag.includes(` integrity="sha256-${digest}"`), `${file}: ${tag}`);
+      checked += 1;
+    }
+  }
+  assert.equal(checked, result.pages.size + 1);
+});
+
 test("the stylesheet is named after its content", () => {
-  assert.match(result.stylesheet, /^\/assets\/docs\.[0-9a-f]{12}\.css$/);
-  assert.ok(existsSync(join(OUT, result.stylesheet)));
+  assert.match(result.stylesheet.href, /^\/assets\/docs\.[0-9a-f]{12}\.css$/);
+  assert.ok(existsSync(join(OUT, result.stylesheet.href)));
 });
 
 test("doc paths map to clean URLs", () => {
@@ -237,7 +257,7 @@ test("every built file has one cache rule and the plan uploads pages last", () =
   assert.equal(plan.length, files.length);
   assert.equal(new Set(plan.map(([file]) => file)).size, plan.length);
   const cacheOf = new Map(plan.map(([file, cacheControl]) => [file, cacheControl]));
-  assert.equal(cacheOf.get(result.stylesheet.slice(1)), "public, max-age=31536000, immutable");
+  assert.equal(cacheOf.get(result.stylesheet.href.slice(1)), "public, max-age=31536000, immutable");
   assert.equal(cacheOf.get("index.html"), "public, max-age=0, s-maxage=86400, must-revalidate");
   assert.equal(cacheOf.get("404.html"), "public, max-age=60");
   assert.equal(cacheOf.get("img/logo.svg"), "public, max-age=604800");

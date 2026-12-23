@@ -14,6 +14,11 @@ import {
   WEBSITE_URL,
 } from "./site.js";
 
+export interface Stylesheet {
+  readonly href: string;
+  readonly integrity: string;
+}
+
 export interface PageInfo {
   readonly path: string;
   readonly meta: FrontMatter;
@@ -23,7 +28,7 @@ export interface LayoutInput {
   readonly page: PageInfo;
   readonly html: string;
   readonly pages: ReadonlyMap<string, PageInfo>;
-  readonly stylesheet: string;
+  readonly stylesheet: Stylesheet;
 }
 
 function navTitle(info: PageInfo): string {
@@ -108,7 +113,7 @@ function head(
   title: string,
   description: string,
   canonical: string,
-  stylesheet: string,
+  stylesheet: Stylesheet,
   extra = "",
 ) {
   return `<!doctype html>
@@ -127,7 +132,7 @@ function head(
 <meta property="og:image" content="${SITE_URL}/img/logo.svg">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preload" href="/fonts/inter/inter-latin-normal-400-700-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${stylesheet}">
+<link rel="stylesheet" href="${stylesheet.href}" integrity="${stylesheet.integrity}">
 ${extra}</head>`;
 }
 
@@ -178,7 +183,10 @@ ${pager(page.path, pages)}`;
   return `${head(title, page.meta.description, `${SITE_URL}${page.path}`, stylesheet)}\n${frame(page.path, pages, main)}`;
 }
 
-export function renderNotFound(stylesheet: string, pages: ReadonlyMap<string, PageInfo>): string {
+export function renderNotFound(
+  stylesheet: Stylesheet,
+  pages: ReadonlyMap<string, PageInfo>,
+): string {
   const main = `<article><header class="page-head"><h1>Page not found</h1>
 <p class="lede">This page does not exist, or it has moved.</p></header>
 <div class="prose"><p><a href="/">Go to the quickstart</a>, or pick a page from the menu.</p></div></article>`;

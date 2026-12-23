@@ -65,6 +65,7 @@ Cloud Build (`cloudbuild.yaml`) installs, runs `./yarn test` and runs `scripts/d
 - **Upload order.** The content-hashed stylesheet goes first and pages go last, so a page never points at a file that is not there yet. Files the build no longer has are removed afterwards, except old hashed stylesheets, which pages still in a cache may use.
 - **Cache-Control per file**, from `src/cache.ts` and written to `dist-node/upload-plan.tsv`: a year and `immutable` for `/assets/docs.<hash>.css`, `max-age=0, s-maxage=86400, must-revalidate` for pages, 60 seconds for the not-found page, five minutes for `sitemap.xml`, `robots.txt` and `speculation-rules.json`, and a week for fonts and images. A file whose bytes did not change keeps its upload but gets its metadata corrected.
 - **Backend bucket.** Every deploy sets the response headers from `dist-node/response-headers.txt`, Cloud CDN with `USE_ORIGIN_HEADERS`, and automatic compression, then clears only this host's CDN cache. The URL map is shared (`towo-io`), so the deploy never edits it.
+- **Integrity.** Every page names the SHA-256 hash of the stylesheet, so a browser refuses a copy that was changed or corrupted on the way.
 - **Fetching ahead.** The `Speculation-Rules` header names `/speculation-rules.json`: same-site links are prefetched on hover and prerendered on press.
 
 Set `_DEPLOY_BUCKET`, `_BACKEND_BUCKET`, `_URL_MAP` and `_LOGS_BUCKET` on the trigger. Its service account needs to write the bucket, update the backend bucket and invalidate the URL map's cache.
