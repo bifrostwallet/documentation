@@ -198,7 +198,7 @@ Compared with the package and logos you host:
 
 - No version pin. The URL is `@main`, so changes arrive unannounced and can break you.
 - List and logo requests from your users go to jsDelivr.
-- Providers and their validator NodeIDs only. No tokens, contracts, dapps, or dapp categories.
+- Providers and their validator NodeIDs only. No tokens, contracts, or dapps.
 - No TypeScript types, and no helpers for lookups, listed filters, or finding a provider from a validator.
 - No signature checks. Those ship on `@bifrostwallet/assets/signatures`.
 
