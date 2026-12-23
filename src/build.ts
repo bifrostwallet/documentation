@@ -11,7 +11,13 @@ import {
 import { dirname, join, relative, sep } from "node:path";
 import { CONTENT_HASHED, uploadPlan } from "./cache.js";
 import { SPECULATION_RULES_FILE, securityHeaders, speculationRules } from "./headers.js";
-import { type PageInfo, renderNotFound, renderPage, renderRedirect } from "./layout.js";
+import {
+  type PageInfo,
+  renderNotFound,
+  renderPage,
+  renderRedirect,
+  type Stylesheet,
+} from "./layout.js";
 import { parseFrontMatter, type RenderedPage, renderMarkdown } from "./markdown.js";
 import { NAV, REDIRECTS, SITE_URL } from "./site.js";
 
@@ -21,7 +27,7 @@ export interface BuiltPage extends PageInfo, RenderedPage {
 
 export interface BuildResult {
   readonly pages: ReadonlyMap<string, BuiltPage>;
-  readonly stylesheet: string;
+  readonly stylesheet: Stylesheet;
 }
 
 function markdownFiles(dir: string): string[] {
@@ -141,9 +147,12 @@ export function buildSite(root: string): BuildResult {
   cpSync(publicDir, outDir, { recursive: true });
 
   const css = readFileSync(join(root, "src", "styles", "docs.css"), "utf8");
-  const hash = createHash("sha256").update(css).digest("hex").slice(0, 12);
-  const stylesheet = `/assets/docs.${hash}.css`;
-  write(join(outDir, stylesheet), css);
+  const digest = createHash("sha256").update(css).digest();
+  const stylesheet: Stylesheet = {
+    href: `/assets/docs.${digest.toString("hex").slice(0, 12)}.css`,
+    integrity: `sha256-${digest.toString("base64")}`,
+  };
+  write(join(outDir, stylesheet.href), css);
 
   for (const page of pages.values()) {
     const file = page.path === "/" ? "index.html" : join(page.path, "index.html");
