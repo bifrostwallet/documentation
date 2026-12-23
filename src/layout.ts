@@ -130,7 +130,9 @@ function head(
 <meta property="og:url" content="${escapeHtml(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${SITE_URL}/img/logo.svg">
-<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter/inter-latin-normal-400-700-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${stylesheet.href}" integrity="${stylesheet.integrity}">
 ${extra}</head>`;
