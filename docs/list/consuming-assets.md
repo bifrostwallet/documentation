@@ -87,7 +87,7 @@ That call uses `eip155:14` (Flare). With `baseURL` set, `logoURL` is absolute on
 
 Dapps are a catalog like tokens, providers, and contracts.
 
-`assets.getTokens(chainId)`, `assets.getToken(chainId, address)`, `assets.getNativeToken(chainId)`, and `assets.getXrplToken(issuer, currency)` read the token catalog. `getXrplToken` keeps the issuer and currency case. `assets.getContracts` and `assets.getContract` read contract names. `assets.getDapps()` returns every dapp, and `assets.getDapp(slug)` returns one dapp or `null`. `assets.getDappCategories()` returns the browser chips. Show a dapp with `logoURL`, the same as a provider or token. The records themselves are described in [CONTRIBUTING.md](https://github.com/bifrostwallet/assets/blob/main/CONTRIBUTING.md).
+`assets.getTokens(chainId)`, `assets.getToken(chainId, address)`, `assets.getNativeToken(chainId)`, and `assets.getXrplToken(issuer, currency)` read the token catalog. `getXrplToken` keeps the issuer and currency case. `assets.getContracts` and `assets.getContract` read contract names. `assets.getDapps()` returns every dapp, and `assets.getDapp(slug)` returns one dapp or `null`. `assets.getPopularDapps()` returns the popular dapp slugs in display order. Show a dapp with `logoURL`, the same as a provider or token. The records themselves are described in [CONTRIBUTING.md](https://github.com/bifrostwallet/assets/blob/main/CONTRIBUTING.md).
 
 ## Check logo integrity (optional)
 
@@ -198,7 +198,7 @@ Compared with the package and logos you host:
 
 - No version pin. The URL is `@main`, so changes arrive unannounced and can break you.
 - List and logo requests from your users go to jsDelivr.
-- Providers and their validator NodeIDs only. No tokens, contracts, dapps, or dapp categories.
+- Providers and their validator NodeIDs only. No tokens, contracts, or dapps.
 - No TypeScript types, and no helpers for lookups, listed filters, or finding a provider from a validator.
 - No signature checks. Those ship on `@bifrostwallet/assets/signatures`.
 
