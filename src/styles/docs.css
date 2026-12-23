@@ -37,7 +37,7 @@
   --color-text-soft: rgb(183 198 255 / 50%);
   --color-label: rgb(183 198 255 / 68%);
 
-  --color-accent: #4961ea;
+  --color-accent: #4874f6;
   --color-link: #b7c6ff;
   --color-lavender: #8ea0ff;
   --color-violet: #c1a4ff;
@@ -57,7 +57,6 @@
 
   /* The page and the menu beside it. */
   --content-max: 1180px;
-  --gutter: max(16px, calc((100% - var(--content-max)) / 2));
 
   --radius: 12px;
   --radius-large: 20px;
@@ -72,7 +71,7 @@
 }
 
 html {
-  scroll-padding-top: 96px;
+  scroll-padding-top: 104px;
 }
 
 body {
@@ -157,12 +156,12 @@ a {
   z-index: -1;
   height: 900px;
   background:
-    radial-gradient(60% 50% at 50% 0%, rgb(73 97 234 / 20%) 0%, rgb(73 97 234 / 0%) 70%),
+    radial-gradient(60% 50% at 50% 0%, rgb(72 116 246 / 20%) 0%, rgb(72 116 246 / 0%) 70%),
     radial-gradient(40% 30% at 80% 20%, rgb(193 164 255 / 8%) 0%, rgb(193 164 255 / 0%) 70%);
   pointer-events: none;
 }
 
-/* Header: as in the app, the XRP Toolkit logo stands alone. */
+/* Header: the website's height, logo position and glass, so nothing moves between the two sites. */
 .header {
   position: sticky;
   top: 0;
@@ -170,27 +169,75 @@ a {
   display: flex;
   align-items: center;
   gap: 12px 28px;
-  padding: 12px var(--gutter);
-  border-bottom: 1px solid var(--color-line);
-  background: rgb(3 2 20 / 72%);
-  backdrop-filter: blur(28px) saturate(1.6);
+  height: 76px;
+  padding: 0 46px 0 24px;
+}
+
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.header::before {
+  inset: 0;
+  z-index: -1;
+  background: color(display-p3 0.0118 0.0078 0.0745 / 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.header::after {
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color(display-p3 0.851 0.851 0.851 / 0) 0%,
+    color(display-p3 0.851 0.851 0.851 / 0.15) 50%,
+    color(display-p3 0.851 0.851 0.851 / 0) 100%
+  );
+}
+
+/* The glass and its line fade in on scroll, without a script. Browsers that lack scroll timelines always show them. */
+@supports (animation-timeline: scroll()) {
+  .header::before,
+  .header::after {
+    opacity: 0;
+    animation: header-glass linear both;
+    animation-timeline: scroll();
+    animation-range: 8px 56px;
+  }
+}
+
+@keyframes header-glass {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  align-self: flex-start;
+  gap: 14px;
+  margin-top: 18.75px;
   margin-right: auto;
-  border-radius: var(--radius);
+  border-radius: 8px;
   color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .brand-logo {
   flex: none;
-  width: auto;
-  height: 26px;
+  width: 168px;
+  height: 32px;
 }
 
 .docs-tag {
@@ -210,19 +257,19 @@ a {
 .header-tools {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 38px;
 }
 
 .header-link {
-  color: rgb(214 221 250 / 66%);
-  font-size: 14px;
+  color: #6a77a4;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   transition: color 300ms var(--ease);
 }
 
 .header-link:hover {
-  color: var(--color-heading);
+  color: var(--color-text);
 }
 
 .aurora {
@@ -239,7 +286,7 @@ a {
     border-box;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 12%),
-    0 22px 48px -20px rgb(73 97 234 / 85%);
+    0 22px 48px -20px rgb(72 116 246 / 85%);
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -263,9 +310,10 @@ a {
 }
 
 .aurora-small {
-  height: 44px;
-  padding: 0 20px;
-  font-size: 14px;
+  gap: 10px;
+  height: 46px;
+  padding: 0 5px 0 20px;
+  font-size: 15px;
 }
 
 .aurora-go {
@@ -276,6 +324,11 @@ a {
   border-radius: 50%;
   background: rgb(255 255 255 / 12%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
+}
+
+.aurora-small .aurora-go {
+  width: 34px;
+  height: 34px;
 }
 
 .aurora-go svg {
@@ -292,16 +345,16 @@ a {
   flex: 1;
   grid-template-columns: 248px minmax(0, 1fr);
   gap: 64px;
-  width: min(var(--content-max), calc(100% - 32px));
+  width: min(var(--content-max), calc(100% - 48px));
   margin: 0 auto;
   padding: 48px 0 120px;
 }
 
 .sidebar {
   position: sticky;
-  top: 92px;
+  top: 100px;
   align-self: start;
-  max-height: calc(100vh - 112px);
+  max-height: calc(100vh - 120px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-strong) transparent;
@@ -685,9 +738,9 @@ a {
 }
 
 .footer-inner {
-  width: min(var(--content-max), calc(100% - 32px));
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 72px 0 40px;
+  padding: 72px 40px 40px;
 }
 
 .footer-top {
@@ -733,17 +786,10 @@ a {
 }
 
 .footer-title {
-  display: flex;
-  gap: 10px;
   margin: 0 0 18px;
   color: var(--color-heading);
   font-size: 14px;
   font-weight: 600;
-}
-
-.footer-title span {
-  color: var(--color-lavender);
-  font-variant-numeric: tabular-nums;
 }
 
 .footer-column ul {
@@ -769,21 +815,80 @@ a {
   text-decoration-color: rgb(201 211 255 / 60%);
 }
 
-.footer-bottom {
+.footer-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  color: rgb(183 198 255 / 62%);
+}
+
+.footer-legal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 32px;
-  margin-top: 72px;
-  padding-top: 28px;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-label);
-  font-size: 13px;
+  gap: 6px 20px;
+  margin: 0;
 }
 
-.footer-bottom p {
+.footer-legal-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 300ms var(--ease);
+}
+
+.footer-legal-link:hover {
+  color: var(--color-heading);
+}
+
+.footer-legal-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: rgb(201 211 255 / 70%);
+  background: rgb(183 198 255 / 4%);
+  box-shadow: inset 0 0 0 1px rgb(183 198 255 / 10%);
+  transition:
+    color 300ms var(--ease),
+    background-color 300ms var(--ease),
+    transform 400ms var(--ease);
+}
+
+.footer-social:hover {
+  color: var(--color-heading);
+  background: rgb(183 198 255 / 10%);
+  transform: translateY(-2px);
+}
+
+.footer-social:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.footer-social svg {
+  width: 17px;
+  height: 17px;
 }
 
 .lockup {
@@ -816,6 +921,36 @@ a {
   }
 }
 
+@media (max-width: 1023px) {
+  .header {
+    height: 64.5px;
+    padding-right: 24px;
+  }
+
+  .brand {
+    margin-top: 15px;
+  }
+
+  .brand-logo {
+    width: 147px;
+    height: 28px;
+  }
+
+  .aurora-small {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .aurora-small .aurora-go {
+    display: none;
+  }
+
+  .footer-inner {
+    padding: 64px 32px 36px;
+  }
+}
+
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -828,7 +963,7 @@ a {
 
   .mobile-nav {
     display: block;
-    width: min(var(--content-max), calc(100% - 32px));
+    width: min(var(--content-max), calc(100% - 48px));
     margin: 16px auto 0;
     border-radius: var(--radius-large);
     background: var(--surface);
@@ -863,29 +998,37 @@ a {
     border-left: 0;
   }
 
-  .footer-bottom {
+  .footer-bar {
     margin-top: 16px;
   }
 }
 
-@media (max-width: 480px) {
-  .brand {
-    gap: 8px;
+@media (max-width: 767px) {
+  .footer-inner {
+    padding: 56px 24px 48px;
   }
 
-  .brand-logo {
-    height: 22px;
+  .footer-bar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 20px;
   }
+}
 
+@media (max-width: 560px) {
+  .docs-tag,
   .header-link {
     display: none;
   }
+}
 
+@media (max-width: 359px) {
   .aurora-small {
-    padding: 0 14px;
-    font-size: 13px;
+    display: none;
   }
+}
 
+@media (max-width: 480px) {
   .pager {
     grid-template-columns: 1fr;
   }

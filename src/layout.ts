@@ -3,10 +3,12 @@ import type { FrontMatter } from "./markdown.js";
 import {
   APP_STORE_URL,
   GITHUB_URL,
+  LEGAL_LINKS,
   NAV,
   PLAY_STORE_URL,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
   SUPPORT_URL,
   WEBSITE_URL,
 } from "./site.js";
@@ -62,27 +64,47 @@ function external(href: string, label: string): string {
   return `<li><a href="${escapeHtml(href)}" target="_blank" rel="noopener">${label}</a></li>`;
 }
 
+function arrow(): string {
+  const size = 16;
+  return `<span class="aurora-go" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>`;
+}
+
+function legalLinks(): string {
+  return LEGAL_LINKS.map(
+    ({ href, text }) =>
+      `<a class="footer-legal-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}</a>`,
+  ).join("");
+}
+
+function socialLinks(): string {
+  return SOCIAL_LINKS.map(
+    ({ href, label, viewBox, icon }) =>
+      `<li><a class="footer-social" href="${escapeHtml(href)}" target="_blank" rel="noopener"><svg viewBox="${viewBox}" role="img" aria-label="${label}"><path fill="currentColor" fill-rule="evenodd" d="${icon}"/></svg></a></li>`,
+  ).join("");
+}
+
 function footer(): string {
   return `<footer class="footer"><div class="footer-inner">
 <div class="footer-top">
 <div><p class="statement">Bifrost Wallet<span class="statement-soft">for developers.</span></p>
 <p class="pitch">Connect your dapp with WalletConnect or in the in-app browser, and list your assets in the wallet.</p>
-<a class="aurora" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet<span class="aurora-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+<a class="aurora" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet${arrow()}</a></div>
 <nav aria-label="Footer" class="footer-index">
-<div class="footer-column"><p class="footer-title"><span aria-hidden="true">01</span>Developers</p><ul>
+<div class="footer-column"><p class="footer-title">Developers</p><ul>
 <li><a href="/integrate/walletconnect/">WalletConnect</a></li>
 <li><a href="/integrate/web3-injection/">In-app browser</a></li>
 <li><a href="/list/">List an asset</a></li>
 ${external(GITHUB_URL, "GitHub")}</ul></div>
-<div class="footer-column"><p class="footer-title"><span aria-hidden="true">02</span>Bifrost Wallet</p><ul>
+<div class="footer-column"><p class="footer-title">Bifrost Wallet</p><ul>
 ${external(WEBSITE_URL, "Website")}
 ${external(`${WEBSITE_URL}/security/`, "Security")}
 ${external(SUPPORT_URL, "Support")}</ul></div>
-<div class="footer-column"><p class="footer-title"><span aria-hidden="true">03</span>Get the app</p><ul>
+<div class="footer-column"><p class="footer-title">Get the app</p><ul>
 ${external(APP_STORE_URL, "App Store")}
 ${external(PLAY_STORE_URL, "Google Play")}</ul></div>
 </nav></div>
-<div class="footer-bottom"><p>Your keys never leave your wallet.</p><p>© Bifrost Software Ltd</p></div>
+<div class="footer-bar"><p class="footer-legal"><span>© ${new Date().getFullYear()} Bifrost Software Ltd</span>${legalLinks()}</p>
+<ul class="footer-socials">${socialLinks()}</ul></div>
 </div></footer>`;
 }
 
@@ -115,10 +137,10 @@ ${extra}</head>`;
 
 function header(): string {
   return `<header class="header">
-<a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" alt="Bifrost Wallet" width="130" height="26"><span class="docs-tag">Docs</span></a>
+<a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" alt="Bifrost Wallet" width="168" height="32"><span class="docs-tag">Docs</span></a>
 <div class="header-tools">
 <a class="header-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">Support</a>
-<a class="aurora aurora-small" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet</a>
+<a class="aurora aurora-small" href="${WEBSITE_URL}" target="_blank" rel="noopener">Get Bifrost Wallet${arrow()}</a>
 </div>
 </header>`;
 }

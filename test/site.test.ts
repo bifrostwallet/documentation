@@ -8,7 +8,7 @@ import { CACHE_RULES, cacheRuleFor } from "../src/cache.js";
 import { contentSecurityPolicy, SPECULATION_RULES_FILE, securityHeaders } from "../src/headers.js";
 import { highlight } from "../src/highlight.js";
 import { parseFrontMatter, renderMarkdown } from "../src/markdown.js";
-import { NAV, REDIRECTS } from "../src/site.js";
+import { LEGAL_LINKS, NAV, REDIRECTS, SOCIAL_LINKS } from "../src/site.js";
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, "build");
@@ -59,6 +59,16 @@ test("pages carry no scripts and no inline styles", () => {
     assert.doesNotMatch(page, /<script/i);
     assert.doesNotMatch(page, /\sstyle=/i);
     assert.doesNotMatch(page, /\son[a-z]+=/i);
+  }
+});
+
+test("every page links the legal pages and the social accounts in its footer", () => {
+  for (const path of result.pages.keys()) {
+    const page = readFileSync(join(OUT, path, "index.html"), "utf8");
+    const footer = page.slice(page.indexOf('<footer class="footer">'));
+    for (const { href } of [...LEGAL_LINKS, ...SOCIAL_LINKS]) {
+      assert.ok(footer.includes(`href="${href}"`), `${path} footer lacks ${href}`);
+    }
   }
 });
 
